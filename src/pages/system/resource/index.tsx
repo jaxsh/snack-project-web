@@ -86,6 +86,19 @@ const ResourceList: React.FC = () => {
     },
   };
 
+  const handleResourceRequest = async () => {
+    try {
+      const res = await getResourceTree();
+      return {
+        data: flattenTree(res.data || []),
+        success: true,
+        total: 0,
+      };
+    } catch {
+      return { data: [], success: false, total: 0 };
+    }
+  };
+
   const columns: ProColumns<API.SysResourceVO & { children?: any[] }>[] = [
     {
       title: intl.formatMessage({ id: 'pages.system.resource.fields.name' }),
@@ -286,18 +299,7 @@ const ResourceList: React.FC = () => {
             ),
           ].filter(Boolean) as React.ReactNode[]
         }
-        request={async () => {
-          try {
-            const res = await getResourceTree();
-            return {
-              data: flattenTree(res.data || []),
-              success: true,
-              total: 0,
-            };
-          } catch {
-            return { data: [], success: false, total: 0 };
-          }
-        }}
+        request={handleResourceRequest}
         columns={columns}
         scroll={{ x: 'max-content' }}
         cardBordered
