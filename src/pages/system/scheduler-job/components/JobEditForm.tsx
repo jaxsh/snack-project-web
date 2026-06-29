@@ -15,14 +15,10 @@ import { updateSchedulerJob } from '@/services/system/scheduler-job';
 interface JobEditFormProps {
   record: API.SysSchedulerJobVO;
   trigger: React.ReactElement<{ onClick?: () => void }>;
-  onSuccess: () => void;
+  onOk: () => void;
 }
 
-const JobEditForm: React.FC<JobEditFormProps> = ({
-  record,
-  trigger,
-  onSuccess,
-}) => {
+const JobEditForm: React.FC<JobEditFormProps> = ({ record, trigger, onOk }) => {
   const intl = useIntl();
   const { message } = App.useApp();
   const [open, setOpen] = useState(false);
@@ -37,7 +33,7 @@ const JobEditForm: React.FC<JobEditFormProps> = ({
       void message.success(
         intl.formatMessage({ id: 'pages.common.feedback.update.success' }),
       );
-      onSuccess();
+      onOk();
     },
   });
 

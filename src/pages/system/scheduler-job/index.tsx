@@ -12,7 +12,6 @@ import { PageContainer, ProTable } from '@ant-design/pro-components';
 import { useMutation } from '@tanstack/react-query';
 import { useAccess, useIntl } from '@umijs/max';
 import { App, Dropdown, Popconfirm, Space, Switch, Tag, theme } from 'antd';
-import dayjs from 'dayjs';
 import React, { useRef, useState } from 'react';
 import {
   deleteSchedulerJobs,
@@ -283,7 +282,7 @@ const SchedulerJobList: React.FC = () => {
                   </a>
                 }
                 record={record}
-                onSuccess={() => {
+                onOk={() => {
                   actionRef.current?.reload();
                 }}
               />
@@ -312,7 +311,7 @@ const SchedulerJobList: React.FC = () => {
             {dropdownItems.length > 0 && (
               <Dropdown menu={{ items: dropdownItems }}>
                 <a onClick={(e) => e.preventDefault()}>
-                  <MoreOutlined style={{ fontSize: 16, cursor: 'pointer' }} />
+                  <MoreOutlined style={{ cursor: 'pointer' }} />
                 </a>
               </Dropdown>
             )}
@@ -343,7 +342,7 @@ const SchedulerJobList: React.FC = () => {
         }
         tableAlertOptionRender={({ selectedRowKeys, onCleanSelected }) => (
           <Space size={16}>
-            {canAccess('sys:scheduler-job:delete') && (
+            {canAccess('sys:scheduler-job:batch-delete') && (
               <a
                 onClick={() => handleBatchDelete(selectedRowKeys)}
                 style={{ color: token.colorError }}

@@ -2,7 +2,6 @@ import type { ProColumns } from '@ant-design/pro-components';
 import { ProTable } from '@ant-design/pro-components';
 import { useIntl } from '@umijs/max';
 import { Drawer, Tag, Typography } from 'antd';
-import dayjs from 'dayjs';
 import React from 'react';
 import { querySchedulerJobLogs } from '@/services/system/scheduler-job';
 
@@ -107,11 +106,8 @@ const JobLogDrawer: React.FC<JobLogDrawerProps> = ({
       }),
       dataIndex: 'createTime',
       key: 'createTime',
+      valueType: 'dateTime',
       search: false,
-      render: (_, logRecord) =>
-        logRecord.createTime
-          ? dayjs(logRecord.createTime).format('YYYY-MM-DD HH:mm:ss')
-          : '-',
     },
     {
       title: intl.formatMessage({
