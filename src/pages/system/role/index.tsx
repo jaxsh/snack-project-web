@@ -50,16 +50,18 @@ const RoleList: React.FC = () => {
     },
   });
 
-  const { mutate: batchDeleteRun } = useMutation({
-    mutationFn: (ids: string) => deleteRoles(ids),
-    onSuccess: () => {
-      void message.success(
-        intl.formatMessage({ id: 'pages.common.feedback.delete.success' }),
-      );
-      actionRef.current?.clearSelected?.();
-      actionRef.current?.reloadAndRest?.();
+  const { mutate: batchDeleteRun, isPending: batchDeletePending } = useMutation(
+    {
+      mutationFn: (ids: string) => deleteRoles(ids),
+      onSuccess: () => {
+        void message.success(
+          intl.formatMessage({ id: 'pages.common.feedback.delete.success' }),
+        );
+        actionRef.current?.clearSelected?.();
+        actionRef.current?.reloadAndRest?.();
+      },
     },
-  });
+  );
 
   const handleTableRequest = async (
     params: any & { pageSize?: number; current?: number },
@@ -274,6 +276,7 @@ const RoleList: React.FC = () => {
               >
                 <DeleteOutlined />{' '}
                 {intl.formatMessage({ id: 'pages.common.action.batchDelete' })}
+                {batchDeletePending && '...'}
               </a>
             )}
             <a onClick={onCleanSelected}>
