@@ -1,33 +1,29 @@
 import {
   CheckOutlined,
   CloseOutlined,
-  DeleteOutlined,
-  EditOutlined,
   HistoryOutlined,
-  MoreOutlined,
   PlayCircleOutlined,
 } from '@ant-design/icons';
-import type { ActionType, ProColumns } from '@ant-design/pro-components';
-import { PageContainer, ProTable } from '@ant-design/pro-components';
+import type { ProColumns } from '@ant-design/pro-components';
+import { PageContainer } from '@ant-design/pro-components';
 import { useMutation } from '@tanstack/react-query';
 import { useAccess, useIntl } from '@umijs/max';
-import { App, Dropdown, Popconfirm, Space, Switch, Tag, theme } from 'antd';
+import { App, Switch, Tag } from 'antd';
 import React, { useRef, useState } from 'react';
+import { CrudTable } from '@/components';
+import type { CrudTableRef } from '@/components/CrudTable/types';
 import {
   deleteSchedulerJobs,
   querySchedulerJobs,
   triggerSchedulerJob,
   updateSchedulerJob,
 } from '@/services/system/scheduler-job';
-
-import JobCreateForm from './components/JobCreateForm';
-import JobEditForm from './components/JobEditForm';
 import JobLogDrawer from './components/JobLogDrawer';
+import SchedulerJobFormDrawer from './components/SchedulerJobFormDrawer';
 
 const SchedulerJobList: React.FC = () => {
-  const actionRef = useRef<ActionType>(undefined);
+  const tableRef = useRef<CrudTableRef>(null);
   const { message, modal } = App.useApp();
-  const { token } = theme.useToken();
   const intl = useIntl();
   const { canAccess } = useAccess();
 
@@ -45,32 +41,9 @@ const SchedulerJobList: React.FC = () => {
       void message.success(
         intl.formatMessage({ id: 'pages.common.feedback.save.success' }),
       );
-      actionRef.current?.reload();
+      tableRef.current?.reload();
     },
   });
-
-  const { mutate: deleteRun } = useMutation({
-    mutationFn: (id: string | number) => deleteSchedulerJobs(id),
-    onSuccess: () => {
-      void message.success(
-        intl.formatMessage({ id: 'pages.common.feedback.delete.success' }),
-      );
-      actionRef.current?.reloadAndRest?.();
-    },
-  });
-
-  const { mutate: batchDeleteRun, isPending: batchDeletePending } = useMutation(
-    {
-      mutationFn: (ids: string) => deleteSchedulerJobs(ids),
-      onSuccess: () => {
-        void message.success(
-          intl.formatMessage({ id: 'pages.common.feedback.delete.success' }),
-        );
-        actionRef.current?.clearSelected?.();
-        actionRef.current?.reloadAndRest?.();
-      },
-    },
-  );
 
   const { mutate: triggerRun } = useMutation({
     mutationFn: (id: number) => triggerSchedulerJob(id),
@@ -83,60 +56,6 @@ const SchedulerJobList: React.FC = () => {
     },
   });
 
-  const handleTableRequest = async (
-    params: any & { pageSize?: number; current?: number },
-    sort: any,
-  ) => {
-    const { current, pageSize, ...searchParams } = params;
-
-    const where: Record<string, any> = {};
-    for (const [key, val] of Object.entries(searchParams)) {
-      if (val !== undefined && val !== null && val !== '') {
-        if (key === 'jobName') {
-          where[key] = { _like: val };
-        } else {
-          where[key] = { _eq: val };
-        }
-      }
-    }
-
-    const orderBy = Object.entries(sort).map(([field, direction]) => ({
-      field,
-      direction: direction === 'ascend' ? ('asc' as const) : ('desc' as const),
-    }));
-
-    try {
-      const response = await querySchedulerJobs({
-        current,
-        size: pageSize,
-        where,
-        orderBy,
-      });
-      return {
-        data: response.data?.records || [],
-        success: true,
-        total: response.data?.total || 0,
-      };
-    } catch {
-      return { data: [], success: false, total: 0 };
-    }
-  };
-
-  const handleBatchDelete = (selectedRowKeys: React.Key[]) => {
-    if (!selectedRowKeys.length) return;
-    modal.confirm({
-      title: intl.formatMessage({ id: 'pages.common.action.confirmDelete' }),
-      content: intl.formatMessage(
-        { id: 'pages.common.feedback.batchDelete.confirm' },
-        { count: selectedRowKeys.length },
-      ),
-      okText: intl.formatMessage({ id: 'pages.common.action.ok' }),
-      okType: 'danger',
-      cancelText: intl.formatMessage({ id: 'pages.common.action.cancel' }),
-      onOk: () => batchDeleteRun(selectedRowKeys.join(',')),
-    });
-  };
-
   const columns: ProColumns<API.SysSchedulerJobVO>[] = [
     {
       title: intl.formatMessage({
@@ -144,6 +63,46 @@ const SchedulerJobList: React.FC = () => {
       }),
       dataIndex: 'jobName',
       key: 'jobName',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.required' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.schedulerJob.fields.jobName',
+                }),
+              },
+            ),
+          },
+          { max: 100 },
+        ],
+      },
+    },
+    {
+      title: intl.formatMessage({
+        id: 'pages.system.schedulerJob.fields.jobClassName',
+      }),
+      dataIndex: 'jobClassName',
+      key: 'jobClassName',
+      hideInTable: true,
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.required' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.schedulerJob.fields.jobClassName',
+                }),
+              },
+            ),
+          },
+          { max: 255 },
+        ],
+      },
     },
     {
       title: intl.formatMessage({
@@ -152,6 +111,22 @@ const SchedulerJobList: React.FC = () => {
       dataIndex: 'cronExpression',
       key: 'cronExpression',
       search: false,
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.required' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.schedulerJob.fields.cronExpression',
+                }),
+              },
+            ),
+          },
+          { max: 100 },
+        ],
+      },
     },
     {
       title: intl.formatMessage({
@@ -161,6 +136,25 @@ const SchedulerJobList: React.FC = () => {
       key: 'jobData',
       search: false,
       valueType: 'jsonCode',
+      formItemProps: {
+        rules: [
+          {
+            validator: (_: any, value: string) => {
+              if (!value) return Promise.resolve();
+              try {
+                JSON.parse(value);
+                return Promise.resolve();
+              } catch {
+                return Promise.reject(
+                  new Error(
+                    intl.formatMessage({ id: 'pages.common.validation.json' }),
+                  ),
+                );
+              }
+            },
+          },
+        ],
+      },
     },
     {
       title: intl.formatMessage({
@@ -217,6 +211,8 @@ const SchedulerJobList: React.FC = () => {
       key: 'description',
       search: false,
       ellipsis: true,
+      valueType: 'textarea',
+      formItemProps: { rules: [{ max: 500 }] },
     },
     {
       title: intl.formatMessage({ id: 'pages.common.fields.createTime' }),
@@ -224,145 +220,83 @@ const SchedulerJobList: React.FC = () => {
       key: 'createTime',
       valueType: 'dateTime',
       search: false,
-    },
-    {
-      title: intl.formatMessage({ id: 'pages.common.action.columnLabel' }),
-      valueType: 'option',
-      key: 'option',
-      onHeaderCell: () => ({ style: { whiteSpace: 'nowrap' as const } }),
-      onCell: () => ({ style: { whiteSpace: 'nowrap' as const } }),
-      render: (_, record) => {
-        const dropdownItems = [
-          canAccess('sys:scheduler-job:trigger') && {
-            key: 'trigger',
-            label: intl.formatMessage({
-              id: 'pages.system.schedulerJob.action.trigger',
-            }),
-            icon: <PlayCircleOutlined />,
-            onClick: () => {
-              modal.confirm({
-                title: intl.formatMessage({
-                  id: 'pages.system.schedulerJob.trigger.confirm.title',
-                }),
-                content: intl.formatMessage(
-                  {
-                    id: 'pages.system.schedulerJob.trigger.confirm.description',
-                  },
-                  { name: record.jobName },
-                ),
-                okText: intl.formatMessage({ id: 'pages.common.action.ok' }),
-                cancelText: intl.formatMessage({
-                  id: 'pages.common.action.cancel',
-                }),
-                onOk: () => triggerRun(record.id),
-              });
-            },
-          },
-          canAccess('sys:scheduler-job:log') && {
-            key: 'log',
-            label: intl.formatMessage({
-              id: 'pages.system.schedulerJob.action.log',
-            }),
-            icon: <HistoryOutlined />,
-            onClick: () => {
-              setCurrentRecord(record);
-              setLogDrawerOpen(true);
-            },
-          },
-        ].filter(Boolean) as any[];
-
-        return (
-          <Space size="middle">
-            {canAccess('sys:scheduler-job:update') && (
-              <JobEditForm
-                trigger={
-                  <a>
-                    <EditOutlined style={{ marginRight: 4 }} />
-                    {intl.formatMessage({ id: 'pages.common.action.edit' })}
-                  </a>
-                }
-                record={record}
-                onOk={() => {
-                  actionRef.current?.reload();
-                }}
-              />
-            )}
-            {canAccess('sys:scheduler-job:delete') && (
-              <Popconfirm
-                title={intl.formatMessage({
-                  id: 'pages.common.action.confirmDelete',
-                })}
-                description={intl.formatMessage(
-                  { id: 'pages.common.feedback.delete.confirm' },
-                  { name: record.jobName },
-                )}
-                onConfirm={() => deleteRun(record.id)}
-                okText={intl.formatMessage({ id: 'pages.common.action.ok' })}
-                cancelText={intl.formatMessage({
-                  id: 'pages.common.action.cancel',
-                })}
-              >
-                <a style={{ color: token.colorError }}>
-                  <DeleteOutlined style={{ marginRight: 4 }} />
-                  {intl.formatMessage({ id: 'pages.common.action.delete' })}
-                </a>
-              </Popconfirm>
-            )}
-            {dropdownItems.length > 0 && (
-              <Dropdown menu={{ items: dropdownItems }}>
-                <a onClick={(e) => e.preventDefault()}>
-                  <MoreOutlined style={{ cursor: 'pointer' }} />
-                </a>
-              </Dropdown>
-            )}
-          </Space>
-        );
-      },
+      hideInForm: true,
     },
   ];
 
   return (
     <PageContainer>
-      <ProTable<API.SysSchedulerJobVO>
-        actionRef={actionRef}
-        rowKey="id"
-        search={{ labelWidth: 'auto', defaultCollapsed: false }}
-        pagination={{ defaultPageSize: 10, showSizeChanger: true }}
-        toolBarRender={() =>
-          [
-            canAccess('sys:scheduler-job:create') && (
-              <JobCreateForm
-                key="create"
-                onSuccess={() => {
-                  actionRef.current?.reload();
-                }}
+      <CrudTable<API.SysSchedulerJobVO>
+        ref={tableRef}
+        columns={columns}
+        queryFn={querySchedulerJobs}
+        likeFields={['jobName']}
+        defaultOrderBy={[{ field: 'createTime', direction: 'desc' }]}
+        permissions={{
+          create: 'sys:scheduler-job:create',
+          batchDelete: 'sys:scheduler-job:batch-delete',
+        }}
+        createForm={(onSuccess) => (
+          <SchedulerJobFormDrawer columns={columns} onSuccess={onSuccess} />
+        )}
+        batchDeleteFn={deleteSchedulerJobs}
+        operations={{
+          edit: {
+            permission: 'sys:scheduler-job:update',
+            render: (record, reload) => (
+              <SchedulerJobFormDrawer
+                columns={columns}
+                record={record}
+                onSuccess={reload}
               />
             ),
-          ].filter(Boolean) as React.ReactNode[]
-        }
-        tableAlertOptionRender={({ selectedRowKeys, onCleanSelected }) => (
-          <Space size={16}>
-            {canAccess('sys:scheduler-job:batch-delete') && (
-              <a
-                onClick={() => handleBatchDelete(selectedRowKeys)}
-                style={{ color: token.colorError }}
-              >
-                <DeleteOutlined />{' '}
-                {intl.formatMessage({ id: 'pages.common.action.batchDelete' })}
-                {batchDeletePending && '...'}
-              </a>
-            )}
-            <a onClick={onCleanSelected}>
-              {intl.formatMessage({ id: 'pages.common.action.clearSelection' })}
-            </a>
-          </Space>
-        )}
-        request={handleTableRequest}
-        columns={columns}
-        rowSelection={{}}
-        scroll={{ x: 'max-content' }}
-        cardBordered
-        style={{ borderRadius: 8, overflow: 'hidden' }}
+          },
+          delete: {
+            permission: 'sys:scheduler-job:delete',
+            fn: deleteSchedulerJobs,
+            nameFn: (record) => record.jobName ?? '',
+          },
+          dropdown: [
+            {
+              key: 'trigger',
+              permission: 'sys:scheduler-job:trigger',
+              label: intl.formatMessage({
+                id: 'pages.system.schedulerJob.action.trigger',
+              }),
+              icon: <PlayCircleOutlined />,
+              onClick: (record) => {
+                modal.confirm({
+                  title: intl.formatMessage({
+                    id: 'pages.system.schedulerJob.trigger.confirm.title',
+                  }),
+                  content: intl.formatMessage(
+                    {
+                      id: 'pages.system.schedulerJob.trigger.confirm.description',
+                    },
+                    { name: record.jobName },
+                  ),
+                  okText: intl.formatMessage({ id: 'pages.common.action.ok' }),
+                  cancelText: intl.formatMessage({
+                    id: 'pages.common.action.cancel',
+                  }),
+                  onOk: () => triggerRun(record.id),
+                });
+              },
+            },
+            {
+              key: 'log',
+              permission: 'sys:scheduler-job:log',
+              label: intl.formatMessage({
+                id: 'pages.system.schedulerJob.action.log',
+              }),
+              icon: <HistoryOutlined />,
+              onClick: (record) => {
+                setCurrentRecord(record);
+                setLogDrawerOpen(true);
+              },
+            },
+          ],
+        }}
       />
       {logDrawerOpen && currentRecord && (
         <JobLogDrawer
