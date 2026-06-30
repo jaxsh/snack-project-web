@@ -80,34 +80,6 @@ export async function deleteSchedulerJobs(
   });
 }
 
-/** 暂停定时任务 PUT /api/upms/scheduler-jobs/${id}/pause */
-export async function pauseSchedulerJob(
-  id: number | string,
-  options?: Record<string, any>,
-) {
-  return request<API.ApiResponse<void>>(
-    `/api/upms/scheduler-jobs/${id}/pause`,
-    {
-      method: 'PUT',
-      ...(options || {}),
-    },
-  );
-}
-
-/** 恢复定时任务 PUT /api/upms/scheduler-jobs/${id}/resume */
-export async function resumeSchedulerJob(
-  id: number | string,
-  options?: Record<string, any>,
-) {
-  return request<API.ApiResponse<void>>(
-    `/api/upms/scheduler-jobs/${id}/resume`,
-    {
-      method: 'PUT',
-      ...(options || {}),
-    },
-  );
-}
-
 /** 手动触发定时任务 POST /api/upms/scheduler-jobs/${id}/trigger */
 export async function triggerSchedulerJob(
   id: number | string,
@@ -134,30 +106,6 @@ export async function querySchedulerJobLogs(
 ) {
   return request<API.ApiResponse<API.PageResult<API.SysSchedulerJobLogVO>>>(
     '/api/upms/scheduler-jobs/logs/query',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      data: body,
-      ...(options || {}),
-    },
-  );
-}
-
-/** 按任务 ID 查询执行日志 POST /api/upms/scheduler-jobs/${jobId}/logs/query */
-export async function querySchedulerJobLogsByJobId(
-  jobId: number | string,
-  body: {
-    current?: number;
-    size?: number;
-    where?: Record<string, any>;
-    orderBy?: { field: string; direction: 'asc' | 'desc' }[];
-  },
-  options?: Record<string, any>,
-) {
-  return request<API.ApiResponse<API.PageResult<API.SysSchedulerJobLogVO>>>(
-    `/api/upms/scheduler-jobs/${jobId}/logs/query`,
     {
       method: 'POST',
       headers: {
