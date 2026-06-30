@@ -1,20 +1,20 @@
 import {
   CheckOutlined,
   CloseOutlined,
-  DeleteOutlined,
-  EditOutlined,
   KeyOutlined,
   LockOutlined,
   LogoutOutlined,
-  MoreOutlined,
   UnlockOutlined,
 } from '@ant-design/icons';
-import type { ActionType, ProColumns } from '@ant-design/pro-components';
-import { PageContainer, ProTable } from '@ant-design/pro-components';
+import type { ProColumns } from '@ant-design/pro-components';
+import { PageContainer } from '@ant-design/pro-components';
 import { useMutation } from '@tanstack/react-query';
 import { useAccess, useIntl } from '@umijs/max';
-import { App, Dropdown, Popconfirm, Space, Switch, Tag, theme } from 'antd';
+import { App, Space, Switch, Tag } from 'antd';
 import React, { useRef, useState } from 'react';
+import { CrudTable } from '@/components';
+import type { CrudTableRef } from '@/components/CrudTable/types';
+import { getAllRoles } from '@/services/system/role';
 import {
   deleteUsers,
   queryUsers,
@@ -23,16 +23,15 @@ import {
   updateUser,
 } from '@/services/system/user';
 import ResetPasswordForm from './components/ResetPasswordForm';
-import UserCreateForm from './components/UserCreateForm';
 import UserDetailDrawer from './components/UserDetailDrawer';
-import UserEditForm from './components/UserEditForm';
+import UserFormDrawer from './components/UserFormDrawer';
 
 const UserList: React.FC = () => {
-  const actionRef = useRef<ActionType>(undefined);
+  const tableRef = useRef<CrudTableRef>(null);
   const { message, modal } = App.useApp();
-  const { token } = theme.useToken();
   const intl = useIntl();
   const { canAccess } = useAccess();
+
   const [resetPasswordOpen, setResetPasswordOpen] = useState(false);
   const [currentRecord, setCurrentRecord] = useState<API.SysUserVO | null>(
     null,
@@ -44,31 +43,13 @@ const UserList: React.FC = () => {
       updateUser(id, { status } as API.SysUserDTO),
     onMutate: ({ id }) => setStatusLoadingId(id),
     onSettled: () => setStatusLoadingId(null),
-    onSuccess: () => actionRef.current?.reload(),
-  });
-
-  const { mutate: deleteRun } = useMutation({
-    mutationFn: (id: string | number) => deleteUsers(id),
     onSuccess: () => {
       void message.success(
-        intl.formatMessage({ id: 'pages.common.feedback.delete.success' }),
+        intl.formatMessage({ id: 'pages.common.feedback.save.success' }),
       );
-      actionRef.current?.reloadAndRest?.();
+      tableRef.current?.reload();
     },
   });
-
-  const { mutate: batchDeleteRun, isPending: batchDeletePending } = useMutation(
-    {
-      mutationFn: (ids: string) => deleteUsers(ids),
-      onSuccess: () => {
-        void message.success(
-          intl.formatMessage({ id: 'pages.common.feedback.delete.success' }),
-        );
-        actionRef.current?.clearSelected?.();
-        actionRef.current?.reloadAndRest?.();
-      },
-    },
-  );
 
   const { mutate: unlockRun } = useMutation({
     mutationFn: (id: number) => unlockUser(id),
@@ -76,7 +57,7 @@ const UserList: React.FC = () => {
       void message.success(
         intl.formatMessage({ id: 'pages.system.user.feedback.unlock.success' }),
       );
-      actionRef.current?.reload();
+      tableRef.current?.reload();
     },
   });
 
@@ -86,7 +67,7 @@ const UserList: React.FC = () => {
       void message.success(
         intl.formatMessage({ id: 'pages.system.user.feedback.revoke.success' }),
       );
-      actionRef.current?.reload();
+      tableRef.current?.reload();
     },
   });
 
@@ -99,65 +80,9 @@ const UserList: React.FC = () => {
           id: 'pages.system.user.feedback.resetMfa.success',
         }),
       );
-      actionRef.current?.reload();
+      tableRef.current?.reload();
     },
   });
-
-  const handleTableRequest = async (
-    params: any & { pageSize?: number; current?: number },
-    sort: any,
-  ) => {
-    const { current, pageSize, ...searchParams } = params;
-
-    const where: Record<string, any> = {};
-    for (const [key, val] of Object.entries(searchParams)) {
-      if (val !== undefined && val !== null && val !== '') {
-        if (
-          ['username', 'realName', 'nickname', 'mobile', 'email'].includes(key)
-        ) {
-          where[key] = { _like: val };
-        } else {
-          where[key] = { _eq: val };
-        }
-      }
-    }
-
-    const orderBy = Object.entries(sort).map(([field, direction]) => ({
-      field,
-      direction: direction === 'ascend' ? ('asc' as const) : ('desc' as const),
-    }));
-
-    try {
-      const response = await queryUsers({
-        current,
-        size: pageSize,
-        where,
-        orderBy,
-      });
-      return {
-        data: response.data?.records || [],
-        success: true,
-        total: response.data?.total || 0,
-      };
-    } catch {
-      return { data: [], success: false, total: 0 };
-    }
-  };
-
-  const handleBatchDelete = (selectedRowKeys: React.Key[]) => {
-    if (!selectedRowKeys.length) return;
-    modal.confirm({
-      title: intl.formatMessage({ id: 'pages.common.action.confirmDelete' }),
-      content: intl.formatMessage(
-        { id: 'pages.common.feedback.batchDelete.confirm' },
-        { count: selectedRowKeys.length },
-      ),
-      okText: intl.formatMessage({ id: 'pages.common.action.ok' }),
-      okType: 'danger',
-      cancelText: intl.formatMessage({ id: 'pages.common.action.cancel' }),
-      onOk: () => batchDeleteRun(selectedRowKeys.join(',')),
-    });
-  };
 
   const columns: ProColumns<API.SysUserVO>[] = [
     {
@@ -165,6 +90,35 @@ const UserList: React.FC = () => {
       dataIndex: 'username',
       key: 'username',
       hideInTable: true,
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.required' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.user.fields.username',
+                }),
+              },
+            ),
+          },
+          {
+            min: 2,
+            max: 64,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.rangeLength' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.user.fields.username',
+                }),
+                min: 2,
+                max: 64,
+              },
+            ),
+          },
+        ],
+      },
     },
     {
       title: intl.formatMessage({ id: 'pages.system.user.fields.username' }),
@@ -172,6 +126,7 @@ const UserList: React.FC = () => {
       key: 'avatar',
       valueType: 'avatar',
       search: false,
+      hideInForm: true,
       fieldProps: {
         size: 'large',
       },
@@ -199,6 +154,22 @@ const UserList: React.FC = () => {
       title: intl.formatMessage({ id: 'pages.system.user.fields.realName' }),
       dataIndex: 'realName',
       key: 'realName',
+      formItemProps: {
+        rules: [
+          {
+            max: 50,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.maxLength' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.user.fields.realName',
+                }),
+                max: 50,
+              },
+            ),
+          },
+        ],
+      },
     },
     {
       title: intl.formatMessage({ id: 'pages.system.user.fields.nickname' }),
@@ -206,6 +177,22 @@ const UserList: React.FC = () => {
       key: 'nickname',
       hideInTable: true,
       search: false,
+      formItemProps: {
+        rules: [
+          {
+            max: 50,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.maxLength' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.user.fields.nickname',
+                }),
+                max: 50,
+              },
+            ),
+          },
+        ],
+      },
     },
     {
       title: intl.formatMessage({ id: 'pages.system.user.fields.gender' }),
@@ -215,31 +202,61 @@ const UserList: React.FC = () => {
       search: false,
       valueType: 'select',
       valueEnum: {
-        0: {
-          text: intl.formatMessage({ id: 'pages.common.dict.gender.unknown' }),
-          status: 'Default',
-        },
-        1: {
-          text: intl.formatMessage({ id: 'pages.common.dict.gender.male' }),
-          status: 'Processing',
-        },
-        2: {
-          text: intl.formatMessage({ id: 'pages.common.dict.gender.female' }),
-          status: 'Success',
-        },
+        '0': intl.formatMessage({ id: 'pages.common.dict.gender.unknown' }),
+        '1': intl.formatMessage({ id: 'pages.common.dict.gender.male' }),
+        '2': intl.formatMessage({ id: 'pages.common.dict.gender.female' }),
       },
+    },
+    {
+      title: intl.formatMessage({ id: 'pages.system.user.fields.birthday' }),
+      dataIndex: 'birthday',
+      key: 'birthday',
+      valueType: 'date',
+      search: false,
+      sorter: true,
+      hideInTable: true,
     },
     {
       title: intl.formatMessage({ id: 'pages.system.user.fields.mobile' }),
       dataIndex: 'mobile',
       key: 'mobile',
       hideInTable: true,
+      formItemProps: {
+        rules: [
+          {
+            pattern: /^1[3-9]\d{9}$/,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.invalid' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.user.fields.mobile',
+                }),
+              },
+            ),
+          },
+        ],
+      },
     },
     {
       title: intl.formatMessage({ id: 'pages.system.user.fields.email' }),
       dataIndex: 'email',
       key: 'email',
       hideInTable: true,
+      formItemProps: {
+        rules: [
+          {
+            type: 'email',
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.invalid' },
+              {
+                field: intl.formatMessage({
+                  id: 'pages.system.user.fields.email',
+                }),
+              },
+            ),
+          },
+        ],
+      },
     },
     {
       title: intl.formatMessage({ id: 'pages.common.fields.status' }),
@@ -287,13 +304,72 @@ const UserList: React.FC = () => {
       },
     },
     {
-      title: intl.formatMessage({ id: 'pages.system.user.fields.birthday' }),
-      dataIndex: 'birthday',
-      key: 'birthday',
+      title: intl.formatMessage({ id: 'pages.system.user.fields.expireDate' }),
+      dataIndex: 'expireDate',
+      key: 'expireDate',
       valueType: 'date',
       search: false,
-      sorter: true,
       hideInTable: true,
+      fieldProps: { allowClear: true },
+      tooltip: intl.formatMessage({
+        id: 'pages.system.user.fields.expireDateTip',
+      }),
+    },
+    {
+      title: intl.formatMessage({ id: 'pages.common.fields.remark' }),
+      dataIndex: 'remark',
+      key: 'remark',
+      valueType: 'textarea',
+      search: false,
+      hideInTable: true,
+      formItemProps: {
+        rules: [
+          {
+            max: 500,
+            message: intl.formatMessage(
+              { id: 'pages.common.validation.maxLength' },
+              {
+                field: intl.formatMessage({ id: 'pages.common.fields.remark' }),
+                max: 500,
+              },
+            ),
+          },
+        ],
+      },
+    },
+    {
+      title: intl.formatMessage({ id: 'pages.system.user.fields.roleCodes' }),
+      dataIndex: 'roleCodes',
+      key: 'roleCodes',
+      valueType: 'select',
+      search: false,
+      hideInTable: true,
+      fieldProps: {
+        mode: 'multiple',
+        optionFilterProp: 'label',
+        optionRender: (option: any) => (
+          <span style={{ fontWeight: 'normal' }}>
+            {option.label}
+            {option.data.status === 0 && (
+              <Tag style={{ marginLeft: 6 }}>
+                {intl.formatMessage({
+                  id: 'pages.common.dict.status.disabled',
+                })}
+              </Tag>
+            )}
+          </span>
+        ),
+      },
+      request: async () => {
+        const res = await getAllRoles();
+        return (
+          res.data?.records?.map((r) => ({
+            label: r.roleName,
+            value: r.roleCode,
+            status: r.status ?? 1,
+          })) ?? []
+        );
+      },
     },
     {
       title: intl.formatMessage({
@@ -303,161 +379,102 @@ const UserList: React.FC = () => {
       key: 'lastActiveTime',
       valueType: 'dateTime',
       search: false,
-    },
-    {
-      title: intl.formatMessage({ id: 'pages.common.action.columnLabel' }),
-      valueType: 'option',
-      key: 'option',
-      onHeaderCell: () => ({ style: { whiteSpace: 'nowrap' as const } }),
-      onCell: () => ({ style: { whiteSpace: 'nowrap' as const } }),
-      render: (_, record) => {
-        const dropdownItems = [
-          canAccess('sys:user:reset-password') && {
-            key: 'resetPassword',
-            label: intl.formatMessage({
-              id: 'pages.system.user.action.resetPassword',
-            }),
-            icon: <KeyOutlined />,
-            onClick: () => {
-              setCurrentRecord(record);
-              setResetPasswordOpen(true);
-            },
-          },
-          canAccess('sys:user:unlock') && {
-            key: 'unlock',
-            label: intl.formatMessage({
-              id: 'pages.system.user.action.unlock',
-            }),
-            icon: <UnlockOutlined />,
-            onClick: () => unlockRun(record.id),
-          },
-          canAccess('sys:user:reset-mfa') && {
-            key: 'resetMfa',
-            label: intl.formatMessage({
-              id: 'pages.system.user.action.resetMfa',
-            }),
-            icon: <LockOutlined />,
-            onClick: () => {
-              modal.confirm({
-                title: intl.formatMessage({
-                  id: 'pages.system.user.action.resetMfa',
-                }),
-                content: intl.formatMessage(
-                  { id: 'pages.system.user.text.resetMfaConfirm' },
-                  { name: record.username },
-                ),
-                okText: intl.formatMessage({ id: 'pages.common.action.ok' }),
-                cancelText: intl.formatMessage({
-                  id: 'pages.common.action.cancel',
-                }),
-                onOk: () => resetMfaRun(record.id),
-              });
-            },
-          },
-          canAccess('sys:user:revoke-session') && {
-            key: 'revokeTokens',
-            label: intl.formatMessage({
-              id: 'pages.system.user.action.revoke',
-            }),
-            icon: <LogoutOutlined />,
-            danger: true,
-            disabled: !record.sessions || record.sessions.length === 0,
-            onClick: () => revokeRun(record.id),
-          },
-        ].filter(Boolean) as any[];
-
-        return (
-          <Space size="middle">
-            {canAccess('sys:user:update') && (
-              <UserEditForm
-                trigger={
-                  <a>
-                    <EditOutlined style={{ marginRight: 4 }} />
-                    {intl.formatMessage({ id: 'pages.common.action.edit' })}
-                  </a>
-                }
-                record={record}
-                onOk={() => {
-                  actionRef.current?.reload();
-                }}
-              />
-            )}
-            {canAccess('sys:user:delete') && (
-              <Popconfirm
-                title={intl.formatMessage({
-                  id: 'pages.common.action.confirmDelete',
-                })}
-                description={intl.formatMessage(
-                  { id: 'pages.common.feedback.delete.confirm' },
-                  { name: record.username },
-                )}
-                onConfirm={() => deleteRun(record.id)}
-                okText={intl.formatMessage({ id: 'pages.common.action.ok' })}
-                cancelText={intl.formatMessage({
-                  id: 'pages.common.action.cancel',
-                })}
-              >
-                <a style={{ color: token.colorError }}>
-                  <DeleteOutlined style={{ marginRight: 4 }} />
-                  {intl.formatMessage({ id: 'pages.common.action.delete' })}
-                </a>
-              </Popconfirm>
-            )}
-            {dropdownItems.length > 0 && (
-              <Dropdown menu={{ items: dropdownItems }}>
-                <a onClick={(e) => e.preventDefault()}>
-                  <MoreOutlined style={{ cursor: 'pointer' }} />
-                </a>
-              </Dropdown>
-            )}
-          </Space>
-        );
-      },
+      hideInForm: true,
     },
   ];
 
   return (
     <PageContainer>
-      <ProTable<API.SysUserVO>
-        actionRef={actionRef}
-        rowKey="id"
-        search={{ labelWidth: 'auto', defaultCollapsed: false }}
-        pagination={{ defaultPageSize: 10, showSizeChanger: true }}
-        toolBarRender={() =>
-          [
-            canAccess('sys:user:create') && (
-              <UserCreateForm
-                key="create"
-                onSuccess={() => {
-                  actionRef.current?.reload();
-                }}
+      <CrudTable<API.SysUserVO>
+        ref={tableRef}
+        columns={columns}
+        queryFn={queryUsers}
+        likeFields={['username', 'realName', 'nickname', 'mobile', 'email']}
+        defaultOrderBy={[{ field: 'createTime', direction: 'desc' }]}
+        permissions={{
+          create: 'sys:user:create',
+          batchDelete: 'sys:user:batch-delete',
+        }}
+        createForm={(onSuccess) => (
+          <UserFormDrawer columns={columns} onSuccess={onSuccess} />
+        )}
+        batchDeleteFn={deleteUsers}
+        operations={{
+          edit: {
+            permission: 'sys:user:update',
+            render: (record, reload) => (
+              <UserFormDrawer
+                columns={columns}
+                record={record}
+                onSuccess={reload}
               />
             ),
-          ].filter(Boolean) as React.ReactNode[]
-        }
-        tableAlertOptionRender={({ selectedRowKeys, onCleanSelected }) => (
-          <Space size={16}>
-            {canAccess('sys:user:batch-delete') && (
-              <a
-                onClick={() => handleBatchDelete(selectedRowKeys)}
-                style={{ color: token.colorError }}
-              >
-                <DeleteOutlined />{' '}
-                {intl.formatMessage({ id: 'pages.common.action.batchDelete' })}
-                {batchDeletePending && '...'}
-              </a>
-            )}
-            <a onClick={onCleanSelected}>
-              {intl.formatMessage({ id: 'pages.common.action.clearSelection' })}
-            </a>
-          </Space>
-        )}
-        request={handleTableRequest}
-        columns={columns}
-        rowSelection={{}}
-        scroll={{ x: 'max-content' }}
-        cardBordered
-        style={{ borderRadius: 8, overflow: 'hidden' }}
+          },
+          delete: {
+            permission: 'sys:user:delete',
+            fn: deleteUsers,
+            nameFn: (record) => record.username ?? '',
+          },
+          dropdown: [
+            {
+              key: 'resetPassword',
+              permission: 'sys:user:reset-password',
+              label: intl.formatMessage({
+                id: 'pages.system.user.action.resetPassword',
+              }),
+              icon: <KeyOutlined />,
+              onClick: (record) => {
+                setCurrentRecord(record);
+                setResetPasswordOpen(true);
+              },
+            },
+            {
+              key: 'unlock',
+              permission: 'sys:user:unlock',
+              label: intl.formatMessage({
+                id: 'pages.system.user.action.unlock',
+              }),
+              icon: <UnlockOutlined />,
+              onClick: (record) => unlockRun(record.id),
+            },
+            {
+              key: 'resetMfa',
+              permission: 'sys:user:reset-mfa',
+              label: intl.formatMessage({
+                id: 'pages.system.user.action.resetMfa',
+              }),
+              icon: <LockOutlined />,
+              onClick: (record) => {
+                modal.confirm({
+                  title: intl.formatMessage({
+                    id: 'pages.system.user.action.resetMfa',
+                  }),
+                  content: intl.formatMessage(
+                    { id: 'pages.system.user.text.resetMfaConfirm' },
+                    { name: record.username },
+                  ),
+                  okText: intl.formatMessage({ id: 'pages.common.action.ok' }),
+                  cancelText: intl.formatMessage({
+                    id: 'pages.common.action.cancel',
+                  }),
+                  onOk: () => resetMfaRun(record.id),
+                });
+              },
+            },
+            {
+              key: 'revokeTokens',
+              permission: 'sys:user:revoke-session',
+              label: intl.formatMessage({
+                id: 'pages.system.user.action.revoke',
+              }),
+              icon: <LogoutOutlined />,
+              danger: true,
+              disabled: (record) =>
+                !record.sessions || record.sessions.length === 0,
+              onClick: (record) => revokeRun(record.id),
+            },
+          ],
+        }}
       />
       {resetPasswordOpen && currentRecord && (
         <ResetPasswordForm
