@@ -1,4 +1,4 @@
-import { getIntl } from '@umijs/max';
+import { getIntl, history } from '@umijs/max';
 import { Button, Card, Result } from 'antd';
 import React from 'react';
 
@@ -83,6 +83,8 @@ export default class ErrorBoundary extends React.Component<
     retryCount: 0,
   };
 
+  private unlisten?: () => void;
+
   static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
     return { hasError: true, error };
   }
@@ -90,11 +92,17 @@ export default class ErrorBoundary extends React.Component<
   componentDidMount() {
     window.addEventListener('online', this.handleOnline);
     window.addEventListener('offline', this.handleOffline);
+    this.unlisten = history.listen(() => {
+      if (this.state.hasError) {
+        this.setState({ hasError: false, error: null });
+      }
+    });
   }
 
   componentWillUnmount() {
     window.removeEventListener('online', this.handleOnline);
     window.removeEventListener('offline', this.handleOffline);
+    this.unlisten?.();
   }
 
   handleOnline = () => {
