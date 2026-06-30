@@ -1,6 +1,5 @@
 import { CheckOutlined, CloseOutlined } from '@ant-design/icons';
 import {
-  DrawerForm,
   ProFormDigit,
   ProFormRadio,
   ProFormSelect,
@@ -8,10 +7,10 @@ import {
   ProFormText,
   ProFormTreeSelect,
 } from '@ant-design/pro-components';
-import { useMutation } from '@tanstack/react-query';
 import { useIntl } from '@umijs/max';
-import { App, Button, Form } from 'antd';
+import { App, Form } from 'antd';
 import type { FC, ReactElement } from 'react';
+import { CrudDrawerForm } from '@/components';
 import IconPicker from '@/components/IconPicker';
 import { getResourceTree, updateResource } from '@/services/system/resource';
 
@@ -28,8 +27,7 @@ const convertToParentTree = (
   nodes
     .filter((node) => {
       if (node.data.type !== 0) return false;
-      if (currentType === 0 && node.data.component) return false;
-      return true;
+      return !(currentType === 0 && node.data.component);
     })
     .map((node) => ({
       value: node.data.id,
@@ -81,39 +79,10 @@ const ResourceEditForm: FC<Props> = ({ trigger, record, onOk }) => {
     { value: 'PATCH', label: 'PATCH' },
   ];
 
-  const { mutateAsync, isPending } = useMutation({
-    mutationFn: (values: any) => {
-      const { type: _type, ...rest } = values;
-      return updateResource(record.id, {
-        ...rest,
-        parentId: rest.parentId ?? 0,
-        status: rest.status ? 1 : 0,
-        visible: rest.visible ? 1 : 0,
-      } as API.SysResourceDTO);
-    },
-    onSuccess: () => {
-      void message.success(
-        intl.formatMessage({ id: 'pages.common.feedback.update.success' }),
-      );
-      onOk?.();
-    },
-  });
-
   return (
-    <DrawerForm
+    <CrudDrawerForm
       title={intl.formatMessage({ id: 'pages.common.action.edit' })}
       trigger={trigger}
-      submitter={{
-        render: (props, defaultDoms) => [
-          <Button key="reset" onClick={() => props.reset()}>
-            {intl.formatMessage({ id: 'pages.common.action.reset' })}
-          </Button>,
-          defaultDoms[1],
-        ],
-        submitButtonProps: { loading: isPending },
-      }}
-      resize={{ minWidth: 400, maxWidth: window.innerWidth * 0.8 }}
-      drawerProps={{ destroyOnHidden: true, closable: { placement: 'end' } }}
       initialValues={{
         parentId: record.parentId || undefined,
         name: record.name,
@@ -128,13 +97,18 @@ const ResourceEditForm: FC<Props> = ({ trigger, record, onOk }) => {
         status: (record.status ?? 1) === 1,
       }}
       onFinish={async (values) => {
-        try {
-          await mutateAsync(values);
-          return true;
-        } catch {
-          return false;
-        }
+        const { type: _type, ...rest } = values;
+        await updateResource(record.id, {
+          ...rest,
+          parentId: rest.parentId ?? 0,
+          status: rest.status ? 1 : 0,
+          visible: rest.visible ? 1 : 0,
+        } as API.SysResourceDTO);
+        void message.success(
+          intl.formatMessage({ id: 'pages.common.feedback.update.success' }),
+        );
       }}
+      onSuccess={onOk}
     >
       <ProFormTreeSelect
         name="parentId"
@@ -265,7 +239,7 @@ const ResourceEditForm: FC<Props> = ({ trigger, record, onOk }) => {
         checkedChildren={<CheckOutlined />}
         unCheckedChildren={<CloseOutlined />}
       />
-    </DrawerForm>
+    </CrudDrawerForm>
   );
 };
 

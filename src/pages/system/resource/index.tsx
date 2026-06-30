@@ -43,6 +43,9 @@ const ResourceList: React.FC = () => {
     onMutate: ({ id }) => setStatusLoadingId(id),
     onSettled: () => setStatusLoadingId(null),
     onSuccess: () => {
+      void message.success(
+        intl.formatMessage({ id: 'pages.common.feedback.save.success' }),
+      );
       actionRef.current?.reload();
     },
   });
