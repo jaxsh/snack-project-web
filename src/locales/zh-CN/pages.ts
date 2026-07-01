@@ -183,13 +183,11 @@ export default {
   'pages.system.user.fields.passwordExpireTime.never': '永不到期',
   'pages.system.user.fields.activeSession': '活跃会话 ({id})',
   'pages.system.user.fields.mfaCode': '验证码',
-  'pages.system.user.fields.status': '状态',
 
   // 系统管理 - 角色管理页面
   'pages.system.role.fields.roleName': '角色名称',
   'pages.system.role.fields.roleCode': '角色编码',
   'pages.system.role.fields.roleDesc': '角色描述',
-  'pages.system.role.fields.status': '状态',
   'pages.system.role.fields.resources': '资源权限',
   'pages.system.role.action.assignResources': '权限配置',
   'pages.system.role.text.assignResourcesTitle': '权限配置 - {roleName}',
@@ -211,7 +209,6 @@ export default {
   'pages.system.resource.fields.sortOrder': '排序',
   'pages.system.resource.fields.visible': '是否显示',
   'pages.system.resource.fields.method': '请求方法',
-  'pages.system.resource.fields.status': '状态',
   'pages.system.resource.type.menu': '菜单',
   'pages.system.resource.type.button': '按钮',
   'pages.system.resource.type.api': '接口',
@@ -227,7 +224,6 @@ export default {
   'pages.system.schedulerJob.fields.cronExpression': 'Cron表达式',
   'pages.system.schedulerJob.fields.jobData': '任务参数',
   'pages.system.schedulerJob.fields.description': '描述',
-  'pages.system.schedulerJob.fields.status': '状态',
   'pages.system.schedulerJob.action.trigger': '手动执行',
   'pages.system.schedulerJob.action.log': '执行日志',
   'pages.system.schedulerJob.feedback.trigger.success': '手动执行指令已下发',
@@ -242,4 +238,24 @@ export default {
   'pages.system.schedulerJob.trigger.confirm.title': '手动执行确认',
   'pages.system.schedulerJob.trigger.confirm.description':
     '确认要手动执行任务 {name} 吗？',
+
+  // 系统管理 - 组织管理页面
+  'pages.system.org.fields.parentCode': '父节点',
+  'pages.system.org.fields.orgName': '机构名称',
+  'pages.system.org.fields.shortName': '简称',
+  'pages.system.org.fields.orgCode': '机构编码',
+  'pages.system.org.fields.levelName': '层级',
+  'pages.system.org.fields.location': '省市区',
+  'pages.system.org.fields.address': '详细地址',
+  'pages.system.org.fields.contactName': '联系人',
+  'pages.system.org.fields.contactPhone': '联系电话',
+  'pages.system.org.fields.sortOrder': '排序',
+  'pages.system.org.action.addChild': '添加下级',
+  'pages.system.org.action.deleteWithChildren':
+    '将同时删除所有下级组织，确认继续？',
+  'pages.system.org.action.levelNamesConfig': '层级名称配置',
+  'pages.system.org.text.levelNamesTip':
+    '为各层级定义名称（可选，如：集团/大区/门店）',
+  'pages.system.org.steps.basicInfo': '基本信息',
+  'pages.system.org.steps.levelNames': '层级名称（可选）',
 };

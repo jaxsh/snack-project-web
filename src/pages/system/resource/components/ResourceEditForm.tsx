@@ -234,7 +234,7 @@ const ResourceEditForm: FC<Props> = ({ trigger, record, onOk }) => {
       <ProFormSwitch
         name="status"
         label={intl.formatMessage({
-          id: 'pages.system.resource.fields.status',
+          id: 'pages.common.fields.status',
         })}
         checkedChildren={<CheckOutlined />}
         unCheckedChildren={<CloseOutlined />}

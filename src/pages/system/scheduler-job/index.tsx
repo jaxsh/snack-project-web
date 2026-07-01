@@ -158,7 +158,7 @@ const SchedulerJobList: React.FC = () => {
     },
     {
       title: intl.formatMessage({
-        id: 'pages.system.schedulerJob.fields.status',
+        id: 'pages.common.fields.status',
       }),
       dataIndex: 'status',
       key: 'status',

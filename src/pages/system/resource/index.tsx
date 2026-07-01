@@ -133,7 +133,7 @@ const ResourceList: React.FC = () => {
       ellipsis: true,
     },
     {
-      title: intl.formatMessage({ id: 'pages.system.resource.fields.status' }),
+      title: intl.formatMessage({ id: 'pages.common.fields.status' }),
       dataIndex: 'status',
       key: 'status',
       render: (_, record) => {

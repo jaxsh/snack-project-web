@@ -105,7 +105,7 @@ const RoleList: React.FC = () => {
       valueType: 'textarea',
     },
     {
-      title: intl.formatMessage({ id: 'pages.system.role.fields.status' }),
+      title: intl.formatMessage({ id: 'pages.common.fields.status' }),
       dataIndex: 'status',
       key: 'status',
       valueType: 'select',

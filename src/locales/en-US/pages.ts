@@ -189,13 +189,11 @@ export default {
   'pages.system.user.fields.passwordExpireTime.never': 'Never',
   'pages.system.user.fields.activeSession': 'Active Session ({id})',
   'pages.system.user.fields.mfaCode': 'Verification Code',
-  'pages.system.user.fields.status': 'Status',
 
   // Role Management
   'pages.system.role.fields.roleName': 'Role Name',
   'pages.system.role.fields.roleCode': 'Role Code',
   'pages.system.role.fields.roleDesc': 'Description',
-  'pages.system.role.fields.status': 'Status',
   'pages.system.role.fields.resources': 'Resources',
   'pages.system.role.action.assignResources': 'Resources',
   'pages.system.role.text.assignResourcesTitle': 'Resources - {roleName}',
@@ -217,7 +215,6 @@ export default {
   'pages.system.resource.fields.sortOrder': 'Sort Order',
   'pages.system.resource.fields.visible': 'Visible',
   'pages.system.resource.fields.method': 'Method',
-  'pages.system.resource.fields.status': 'Status',
   'pages.system.resource.type.menu': 'Menu',
   'pages.system.resource.type.button': 'Button',
   'pages.system.resource.type.api': 'API',
@@ -233,7 +230,6 @@ export default {
   'pages.system.schedulerJob.fields.cronExpression': 'Cron Expression',
   'pages.system.schedulerJob.fields.jobData': 'Job Data',
   'pages.system.schedulerJob.fields.description': 'Description',
-  'pages.system.schedulerJob.fields.status': 'Status',
   'pages.system.schedulerJob.action.trigger': 'Trigger Now',
   'pages.system.schedulerJob.action.log': 'Execution Logs',
   'pages.system.schedulerJob.feedback.trigger.success':

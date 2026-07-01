@@ -193,13 +193,11 @@ export default {
   'pages.system.user.fields.passwordExpireTime.never': '無期限',
   'pages.system.user.fields.activeSession': 'アクティブなセッション ({id})',
   'pages.system.user.fields.mfaCode': '確認コード',
-  'pages.system.user.fields.status': 'ステータス',
 
   // システム管理 - ロール管理
   'pages.system.role.fields.roleName': 'ロール名',
   'pages.system.role.fields.roleCode': 'ロールコード',
   'pages.system.role.fields.roleDesc': '説明',
-  'pages.system.role.fields.status': 'ステータス',
   'pages.system.role.fields.resources': 'リソース権限',
   'pages.system.role.action.assignResources': '権限設定',
   'pages.system.role.text.assignResourcesTitle': '権限設定 - {roleName}',
@@ -221,7 +219,6 @@ export default {
   'pages.system.resource.fields.sortOrder': '並び順',
   'pages.system.resource.fields.visible': '表示',
   'pages.system.resource.fields.method': 'HTTPメソッド',
-  'pages.system.resource.fields.status': 'ステータス',
   'pages.system.resource.type.menu': 'メニュー',
   'pages.system.resource.type.button': 'ボタン',
   'pages.system.resource.type.api': 'API',
@@ -237,7 +234,6 @@ export default {
   'pages.system.schedulerJob.fields.cronExpression': 'Cron式',
   'pages.system.schedulerJob.fields.jobData': 'タスクパラメータ',
   'pages.system.schedulerJob.fields.description': '説明',
-  'pages.system.schedulerJob.fields.status': 'ステータス',
   'pages.system.schedulerJob.action.trigger': '即時実行',
   'pages.system.schedulerJob.action.log': '実行ログ',
   'pages.system.schedulerJob.feedback.trigger.success':
