@@ -198,5 +198,54 @@ declare namespace API {
     status: number;
     errorMessage?: string;
   };
-}
 
+  type SysOrgVO = {
+    id: number;
+    orgCode: string;
+    orgName: string;
+    shortName?: string;
+    parentCode?: string;
+    level: number;
+    levelName?: string;
+    ancestors?: string;
+    province?: string;
+    city?: string;
+    district?: string;
+    address?: string;
+    contactName?: string;
+    contactPhone?: string;
+    sortOrder?: number;
+    status: number;
+    statusLabel?: string;
+    createTime?: string;
+    updateTime?: string;
+  };
+
+  type SysOrgLevelNameVO = {
+    id: number;
+    rootId: number;
+    level: number;
+    levelName: string;
+  };
+
+  type SysOrgLevelNameDTO = {
+    rootId?: number;
+    level?: number;
+    levelName?: string;
+  };
+
+  type SysOrgDTO = {
+    orgName?: string;
+    shortName?: string;
+    parentCode?: string;
+    province?: string;
+    city?: string;
+    district?: string;
+    address?: string;
+    contactName?: string;
+    contactPhone?: string;
+    sortOrder?: number;
+    status?: number;
+    levelNames?: SysOrgLevelNameDTO[];
+  };
+}

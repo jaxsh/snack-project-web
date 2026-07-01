@@ -38,7 +38,6 @@ import {
   updateOrg,
 } from '@/services/system/org';
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const pcaRaw = require('pca-data') as {
   provinces: { name: string; id: string }[];
   citys: Record<string, { name: string; id: string }[]>;
@@ -292,7 +291,7 @@ const OrgFormDrawer: FC<Props> = ({
       />
       <ProFormSwitch
         name="status"
-        label={intl.formatMessage({ id: 'pages.system.org.fields.status' })}
+        label={intl.formatMessage({ id: 'pages.common.fields.status' })}
         checkedChildren={<CheckOutlined />}
         unCheckedChildren={<CloseOutlined />}
       />
@@ -322,7 +321,7 @@ const OrgFormDrawer: FC<Props> = ({
       const dto: API.SysOrgDTO = {
         orgName: values.orgName,
         shortName: values.shortName || undefined,
-        parentCode: isEdit ? (values.parentCode ?? null) : parentCode,
+        parentCode: isEdit ? (values.parentCode ?? '') : parentCode,
         province,
         city,
         district,
@@ -365,7 +364,6 @@ const OrgFormDrawer: FC<Props> = ({
     );
   }
 
-  // Root: two-step StepsForm in Drawer
   const rootInitialValues = isEdit
     ? {
         parentCode: record.parentCode || undefined,
@@ -392,7 +390,7 @@ const OrgFormDrawer: FC<Props> = ({
     const dto: API.SysOrgDTO = {
       orgName: rest.orgName,
       shortName: rest.shortName || undefined,
-      parentCode: isEdit ? (newParentCode ?? null) : parentCode,
+      parentCode: isEdit ? (newParentCode ?? '') : parentCode,
       province,
       city,
       district,

@@ -113,7 +113,7 @@ const OrgList: React.FC = () => {
       key: 'contactPhone',
     },
     {
-      title: intl.formatMessage({ id: 'pages.system.org.fields.status' }),
+      title: intl.formatMessage({ id: 'pages.common.fields.status' }),
       dataIndex: 'status',
       key: 'status',
       render: (_, record) => {
