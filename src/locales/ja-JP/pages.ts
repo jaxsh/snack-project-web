@@ -250,4 +250,30 @@ export default {
   'pages.system.schedulerJob.trigger.confirm.title': '手動実行の確認',
   'pages.system.schedulerJob.trigger.confirm.description':
     'タスク {name} を手動で実行してもよろしいですか？',
+
+  // ==========================================
+  // IDルール管理 (ID Rule Management)
+  // ==========================================
+  'pages.system.idRule.fields.ruleCode': 'ルールコード',
+  'pages.system.idRule.fields.ruleName': 'ルール名',
+  'pages.system.idRule.fields.description': '説明',
+  'pages.system.idRule.fields.resetCycle': 'リセット周期',
+  'pages.system.idRule.fields.segmentType': 'セグメントタイプ',
+  'pages.system.idRule.fields.config.value': '固定値',
+  'pages.system.idRule.fields.config.pattern': '日付フォーマット',
+  'pages.system.idRule.fields.config.length': '桁数',
+  'pages.system.idRule.fields.config.key': '引数キー',
+  'pages.system.idRule.steps.basicInfo': '基本情報',
+  'pages.system.idRule.steps.segments': 'セグメント設定',
+  'pages.system.idRule.action.addSegment': 'セグメント追加',
+  'pages.system.idRule.dict.resetCycle.NEVER': 'リセットなし',
+  'pages.system.idRule.dict.resetCycle.DAILY': '毎日リセット',
+  'pages.system.idRule.dict.resetCycle.MONTHLY': '毎月リセット',
+  'pages.system.idRule.dict.resetCycle.YEARLY': '毎年リセット',
+  'pages.system.idRule.dict.segmentType.FIXED': '固定文字列',
+  'pages.system.idRule.dict.segmentType.DATE': '日付時刻',
+  'pages.system.idRule.dict.segmentType.SEQUENCE': 'シーケンス',
+  'pages.system.idRule.dict.segmentType.RANDOM': 'ランダム数字',
+  'pages.system.idRule.dict.segmentType.ARG': '動的パラメータ',
+  'pages.system.idRule.preview.label': '生成プレビュー',
 };

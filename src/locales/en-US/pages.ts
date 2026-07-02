@@ -246,4 +246,30 @@ export default {
   'pages.system.schedulerJob.trigger.confirm.title': 'Manual Execution',
   'pages.system.schedulerJob.trigger.confirm.description':
     'Are you sure you want to manually trigger job {name}?',
+
+  // ==========================================
+  // ID Rule Management
+  // ==========================================
+  'pages.system.idRule.fields.ruleCode': 'Rule Code',
+  'pages.system.idRule.fields.ruleName': 'Rule Name',
+  'pages.system.idRule.fields.description': 'Description',
+  'pages.system.idRule.fields.resetCycle': 'Reset Cycle',
+  'pages.system.idRule.fields.segmentType': 'Segment Type',
+  'pages.system.idRule.fields.config.value': 'Fixed Value',
+  'pages.system.idRule.fields.config.pattern': 'Date Pattern',
+  'pages.system.idRule.fields.config.length': 'Length',
+  'pages.system.idRule.fields.config.key': 'Argument Key',
+  'pages.system.idRule.steps.basicInfo': 'Basic Info',
+  'pages.system.idRule.steps.segments': 'Segments',
+  'pages.system.idRule.action.addSegment': 'Add Segment',
+  'pages.system.idRule.dict.resetCycle.NEVER': 'Never Reset',
+  'pages.system.idRule.dict.resetCycle.DAILY': 'Daily Reset',
+  'pages.system.idRule.dict.resetCycle.MONTHLY': 'Monthly Reset',
+  'pages.system.idRule.dict.resetCycle.YEARLY': 'Yearly Reset',
+  'pages.system.idRule.dict.segmentType.FIXED': 'Fixed String',
+  'pages.system.idRule.dict.segmentType.DATE': 'Date Time',
+  'pages.system.idRule.dict.segmentType.SEQUENCE': 'Sequence',
+  'pages.system.idRule.dict.segmentType.RANDOM': 'Random Number',
+  'pages.system.idRule.dict.segmentType.ARG': 'Dynamic Argument',
+  'pages.system.idRule.preview.label': 'Preview',
 };

@@ -259,4 +259,30 @@ export default {
     '为各层级定义名称（可选，如：集团/大区/门店）',
   'pages.system.org.steps.basicInfo': '基本信息',
   'pages.system.org.steps.levelNames': '层级名称（可选）',
+
+  // ==========================================
+  // ID规则管理 (ID Rule Management)
+  // ==========================================
+  'pages.system.idRule.fields.ruleCode': '规则编码',
+  'pages.system.idRule.fields.ruleName': '规则名称',
+  'pages.system.idRule.fields.description': '描述',
+  'pages.system.idRule.fields.resetCycle': '重置周期',
+  'pages.system.idRule.fields.segmentType': '片段类型',
+  'pages.system.idRule.fields.config.value': '固定值',
+  'pages.system.idRule.fields.config.pattern': '日期格式',
+  'pages.system.idRule.fields.config.length': '长度',
+  'pages.system.idRule.fields.config.key': '参数键名',
+  'pages.system.idRule.steps.basicInfo': '基本信息',
+  'pages.system.idRule.steps.segments': '片段配置',
+  'pages.system.idRule.action.addSegment': '添加片段',
+  'pages.system.idRule.dict.resetCycle.NEVER': '永不重置',
+  'pages.system.idRule.dict.resetCycle.DAILY': '每天重置',
+  'pages.system.idRule.dict.resetCycle.MONTHLY': '每月重置',
+  'pages.system.idRule.dict.resetCycle.YEARLY': '每年重置',
+  'pages.system.idRule.dict.segmentType.FIXED': '固定字符串',
+  'pages.system.idRule.dict.segmentType.DATE': '日期时间',
+  'pages.system.idRule.dict.segmentType.SEQUENCE': '序列号',
+  'pages.system.idRule.dict.segmentType.RANDOM': '随机数字',
+  'pages.system.idRule.dict.segmentType.ARG': '动态参数',
+  'pages.system.idRule.preview.label': '生成示例',
 };

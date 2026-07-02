@@ -249,4 +249,37 @@ declare namespace API {
     status?: number;
     levelNames?: SysOrgLevelNameDTO[];
   };
+
+  type SysIdRuleSegmentVO = {
+    id: number;
+    segmentOrder: number;
+    segmentType: string;
+    segmentTypeLabel?: string;
+    config: Record<string, any>;
+  };
+
+  type SysIdRuleVO = {
+    id: number;
+    ruleCode: string;
+    ruleName: string;
+    description?: string;
+    resetCycle: string;
+    resetCycleLabel?: string;
+    segments: SysIdRuleSegmentVO[];
+    createTime?: string;
+    updateTime?: string;
+  };
+
+  type SysIdRuleSegmentDTO = {
+    segmentType?: string;
+    config?: Record<string, any>;
+  };
+
+  type SysIdRuleDTO = {
+    ruleCode?: string;
+    ruleName?: string;
+    description?: string;
+    resetCycle?: string;
+    segments?: SysIdRuleSegmentDTO[];
+  };
 }
