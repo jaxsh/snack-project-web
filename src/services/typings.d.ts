@@ -282,4 +282,16 @@ declare namespace API {
     resetCycle?: string;
     segments?: SysIdRuleSegmentDTO[];
   };
+
+  type SysLoginLogVO = {
+    id: number;
+    username: string;
+    action: string;
+    actionLabel?: string;
+    ipAddress: string;
+    userAgent?: string;
+    sessionId?: string;
+    failureReason?: string;
+    createTime?: string;
+  };
 }

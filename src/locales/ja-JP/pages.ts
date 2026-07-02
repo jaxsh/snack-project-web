@@ -276,4 +276,15 @@ export default {
   'pages.system.idRule.dict.segmentType.RANDOM': 'ランダム数字',
   'pages.system.idRule.dict.segmentType.ARG': '動的パラメータ',
   'pages.system.idRule.preview.label': '生成プレビュー',
+
+  // ==========================================
+  // ログイン履歴
+  // ==========================================
+  'pages.system.loginLog.fields.username': 'ユーザー名',
+  'pages.system.loginLog.fields.action': '操作種別',
+  'pages.system.loginLog.fields.ipAddress': 'IPアドレス',
+  'pages.system.loginLog.fields.failureReason': '失敗理由',
+  'pages.system.loginLog.dict.action.LOGIN_SUCCESS': 'ログイン成功',
+  'pages.system.loginLog.dict.action.LOGIN_FAILURE': 'ログイン失敗',
+  'pages.system.loginLog.dict.action.LOGOUT': 'ログアウト',
 };

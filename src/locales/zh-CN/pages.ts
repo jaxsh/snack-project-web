@@ -285,4 +285,15 @@ export default {
   'pages.system.idRule.dict.segmentType.RANDOM': '随机数字',
   'pages.system.idRule.dict.segmentType.ARG': '动态参数',
   'pages.system.idRule.preview.label': '生成示例',
+
+  // ==========================================
+  // 登录日志
+  // ==========================================
+  'pages.system.loginLog.fields.username': '用户名',
+  'pages.system.loginLog.fields.action': '操作类型',
+  'pages.system.loginLog.fields.ipAddress': 'IP 地址',
+  'pages.system.loginLog.fields.failureReason': '失败原因',
+  'pages.system.loginLog.dict.action.LOGIN_SUCCESS': '登录成功',
+  'pages.system.loginLog.dict.action.LOGIN_FAILURE': '登录失败',
+  'pages.system.loginLog.dict.action.LOGOUT': '注销',
 };

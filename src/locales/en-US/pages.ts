@@ -272,4 +272,15 @@ export default {
   'pages.system.idRule.dict.segmentType.RANDOM': 'Random Number',
   'pages.system.idRule.dict.segmentType.ARG': 'Dynamic Argument',
   'pages.system.idRule.preview.label': 'Preview',
+
+  // ==========================================
+  // Login Log
+  // ==========================================
+  'pages.system.loginLog.fields.username': 'Username',
+  'pages.system.loginLog.fields.action': 'Action',
+  'pages.system.loginLog.fields.ipAddress': 'IP Address',
+  'pages.system.loginLog.fields.failureReason': 'Failure Reason',
+  'pages.system.loginLog.dict.action.LOGIN_SUCCESS': 'Login Success',
+  'pages.system.loginLog.dict.action.LOGIN_FAILURE': 'Login Failed',
+  'pages.system.loginLog.dict.action.LOGOUT': 'Logout',
 };
