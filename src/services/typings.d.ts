@@ -294,4 +294,53 @@ declare namespace API {
     failureReason?: string;
     createTime?: string;
   };
+
+  type SysDictTypeVO = {
+    id: number;
+    dictName: string;
+    dictType: string;
+    status: number;
+    statusLabel?: string;
+    sortOrder: number;
+    remark?: string;
+    createTime?: string;
+    updateTime?: string;
+  };
+
+  type SysDictTypeDTO = {
+    dictName?: string;
+    dictType?: string;
+    status?: number;
+    sortOrder?: number;
+    remark?: string;
+  };
+
+  type SysDictDataVO = {
+    id: number;
+    dictType: string;
+    dictLabel: string;
+    dictValue: string;
+    cssClass?: string;
+    listClass?: string;
+    isDefault: number;
+    isDefaultLabel?: string;
+    status: number;
+    statusLabel?: string;
+    sortOrder: number;
+    remark?: string;
+    createTime?: string;
+    updateTime?: string;
+  };
+
+  type SysDictDataDTO = {
+    dictType?: string;
+    dictLabel?: string;
+    dictValue?: string;
+    cssClass?: string;
+    listClass?: string;
+    isDefault?: number;
+    status?: number;
+    sortOrder?: number;
+    remark?: string;
+  };
 }
