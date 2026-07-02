@@ -9,6 +9,7 @@ import type { TabsProps } from 'antd';
 import { Avatar, Flex, Result, Space, Spin, Tabs, Tag, Typography } from 'antd';
 import dayjs from 'dayjs';
 import React, { useRef, useState } from 'react';
+import { getOrgTree } from '@/services/system/org';
 import { getAllRoles } from '@/services/system/role';
 import { getUser } from '@/services/system/user';
 
@@ -25,6 +26,7 @@ const UserDetailDrawer: React.FC<Props> = ({ record, trigger }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [userDetail, setUserDetail] = useState<API.SysUserVO | null>(null);
   const [roleNameMap, setRoleNameMap] = useState<Record<string, string>>({});
+  const [orgNameMap, setOrgNameMap] = useState<Record<string, string>>({});
   const [fetchFailed, setFetchFailed] = useState<boolean>(false);
 
   const fmt = (key: string, values?: Record<string, string>) =>
@@ -37,8 +39,8 @@ const UserDetailDrawer: React.FC<Props> = ({ record, trigger }) => {
       }
       fetchedRef.current = true;
       setLoading(true);
-      Promise.all([getUser(record.username), getAllRoles()])
-        .then(([userRes, rolesRes]) => {
+      Promise.all([getUser(record.username), getAllRoles(), getOrgTree()])
+        .then(([userRes, rolesRes, orgRes]) => {
           setFetchFailed(false);
           if (userRes?.data) {
             setUserDetail(userRes.data);
@@ -52,6 +54,17 @@ const UserDetailDrawer: React.FC<Props> = ({ record, trigger }) => {
             });
             setRoleNameMap(map);
           }
+          if (orgRes?.data) {
+            const map: Record<string, string> = {};
+            const flatten = (nodes: API.TreeNode<API.SysOrgVO>[]) => {
+              nodes.forEach((node) => {
+                map[node.data.orgCode] = node.data.orgName;
+                if (node.children.length > 0) flatten(node.children);
+              });
+            };
+            flatten(orgRes.data);
+            setOrgNameMap(map);
+          }
         })
         .catch((err) => {
           console.error('Failed to fetch user details:', err);
@@ -63,6 +76,7 @@ const UserDetailDrawer: React.FC<Props> = ({ record, trigger }) => {
     } else {
       setUserDetail(null);
       setRoleNameMap({});
+      setOrgNameMap({});
       setFetchFailed(false);
       setTimeout(() => {
         fetchedRef.current = false;
@@ -190,6 +204,21 @@ const UserDetailDrawer: React.FC<Props> = ({ record, trigger }) => {
                     {rec.roleCodes.map((role) => (
                       <Tag key={role} color="blue">
                         {roleNameMap[role] ?? role}
+                      </Tag>
+                    ))}
+                  </Space>
+                ) : null,
+              span: 2,
+            },
+            {
+              title: fmt('pages.system.user.fields.orgCodes'),
+              dataIndex: 'orgCodes',
+              render: (_, rec) =>
+                rec.orgCodes && rec.orgCodes.length > 0 ? (
+                  <Space size={[4, 4]} wrap>
+                    {rec.orgCodes.map((code) => (
+                      <Tag key={code} color="green">
+                        {orgNameMap[code] ?? code}
                       </Tag>
                     ))}
                   </Space>

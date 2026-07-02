@@ -35,6 +35,7 @@ declare namespace API {
     email?: string;
     expireDate?: string;
     roleCodes?: string[];
+    orgCodes?: string[];
     sessions?: SysSessionVO[];
     oauthVO?: OAuthUserVO;
   };

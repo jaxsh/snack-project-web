@@ -14,6 +14,7 @@ import { App, Space, Switch, Tag } from 'antd';
 import React, { useRef, useState } from 'react';
 import { CrudTable } from '@/components';
 import type { CrudTableRef } from '@/components/CrudTable/types';
+import { getOrgTree } from '@/services/system/org';
 import { getAllRoles } from '@/services/system/role';
 import {
   deleteUsers,
@@ -369,6 +370,45 @@ const UserList: React.FC = () => {
             status: r.status ?? 1,
           })) ?? []
         );
+      },
+    },
+    {
+      title: intl.formatMessage({ id: 'pages.system.user.fields.orgCodes' }),
+      dataIndex: 'orgCodes',
+      key: 'orgCodes',
+      valueType: 'treeSelect',
+      search: false,
+      hideInTable: true,
+      fieldProps: {
+        multiple: true,
+        treeNodeFilterProp: 'label',
+        treeNodeLabelProp: 'label',
+      },
+      request: async () => {
+        const disabledLabel = intl.formatMessage({
+          id: 'pages.common.dict.status.disabled',
+        });
+        const convert = (nodes: API.TreeNode<API.SysOrgVO>[]): any[] =>
+          nodes.map((node) => {
+            const displayName = node.data.levelName || node.data.orgName;
+            return {
+              label: displayName,
+              title:
+                node.data.status === 0 ? (
+                  <span>
+                    {displayName}
+                    <Tag style={{ marginLeft: 6 }}>{disabledLabel}</Tag>
+                  </span>
+                ) : (
+                  displayName
+                ),
+              value: node.data.orgCode,
+              children:
+                node.children.length > 0 ? convert(node.children) : undefined,
+            };
+          });
+        const res = await getOrgTree();
+        return convert(res.data || []);
       },
     },
     {

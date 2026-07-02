@@ -60,6 +60,7 @@ const UserFormDrawer: FC<Props> = ({ columns, onSuccess, record }) => {
         expireDate: record.expireDate,
         remark: record.remark,
         roleCodes: record.roleCodes,
+        orgCodes: record.orgCodes,
       }
     : { gender: '0', status: true };
 
