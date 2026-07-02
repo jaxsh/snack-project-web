@@ -24,6 +24,7 @@ export default {
   'pages.common.action.bind': 'Bind',
   'pages.common.action.unbind': 'Unbind',
   'pages.common.action.changeAvatar': 'Change Avatar',
+  'pages.common.action.add': 'Add',
   'pages.common.action.preview': 'Preview',
   'pages.common.action.detail': 'Detail',
 
@@ -254,14 +255,14 @@ export default {
   'pages.system.idRule.fields.ruleName': 'Rule Name',
   'pages.system.idRule.fields.description': 'Description',
   'pages.system.idRule.fields.resetCycle': 'Reset Cycle',
-  'pages.system.idRule.fields.segmentType': 'Segment Type',
+  'pages.system.idRule.fields.segmentType': 'Format Type',
   'pages.system.idRule.fields.config.value': 'Fixed Value',
   'pages.system.idRule.fields.config.pattern': 'Date Pattern',
   'pages.system.idRule.fields.config.length': 'Length',
   'pages.system.idRule.fields.config.key': 'Argument Key',
   'pages.system.idRule.steps.basicInfo': 'Basic Info',
-  'pages.system.idRule.steps.segments': 'Segments',
-  'pages.system.idRule.action.addSegment': 'Add Segment',
+  'pages.system.idRule.steps.segments': 'ID Format',
+
   'pages.system.idRule.dict.resetCycle.NEVER': 'Never Reset',
   'pages.system.idRule.dict.resetCycle.DAILY': 'Daily Reset',
   'pages.system.idRule.dict.resetCycle.MONTHLY': 'Monthly Reset',
@@ -272,6 +273,8 @@ export default {
   'pages.system.idRule.dict.segmentType.RANDOM': 'Random Number',
   'pages.system.idRule.dict.segmentType.ARG': 'Dynamic Argument',
   'pages.system.idRule.preview.label': 'Preview',
+  'pages.system.idRule.validation.segmentsRequired':
+    'Please add at least one format item',
 
   // ==========================================
   // Login Log
@@ -283,4 +286,19 @@ export default {
   'pages.system.loginLog.dict.action.LOGIN_SUCCESS': 'Login Success',
   'pages.system.loginLog.dict.action.LOGIN_FAILURE': 'Login Failed',
   'pages.system.loginLog.dict.action.LOGOUT': 'Logout',
+
+  // ==========================================
+  // Dictionary Management
+  // ==========================================
+  'pages.system.dict.fields.dictName': 'Dict Name',
+  'pages.system.dict.fields.dictType': 'Dict Type',
+  'pages.system.dict.fields.sortOrder': 'Sort Order',
+  'pages.system.dict.fields.remark': 'Remark',
+  'pages.system.dict.fields.dictLabel': 'Label',
+  'pages.system.dict.fields.dictValue': 'Value',
+  'pages.system.dict.fields.cssClass': 'CSS Class',
+  'pages.system.dict.fields.listClass': 'List Class',
+  'pages.system.dict.fields.isDefault': 'Is Default',
+  'pages.system.dict.action.manageData': 'Data',
+  'pages.system.dict.data.drawerTitle': 'Dict Data - {dictName}',
 };

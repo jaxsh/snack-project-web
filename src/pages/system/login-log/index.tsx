@@ -1,6 +1,7 @@
 import type { ProColumns } from '@ant-design/pro-components';
 import { PageContainer } from '@ant-design/pro-components';
 import { useAccess, useIntl } from '@umijs/max';
+import { Tag } from 'antd';
 import React, { useCallback, useMemo } from 'react';
 import CrudTable from '@/components/CrudTable';
 import UserDetailDrawer from '@/pages/system/user/components/UserDetailDrawer';
@@ -71,6 +72,20 @@ const LoginLogPage: React.FC = () => {
       title: intl.formatMessage({ id: 'pages.system.loginLog.fields.action' }),
       valueType: 'select',
       valueEnum: actionValueEnum,
+      render: (_, record) => {
+        const colorMap: Record<string, string> = {
+          LOGIN_SUCCESS: 'success',
+          LOGIN_FAILURE: 'error',
+          LOGOUT: 'default',
+        };
+        const config =
+          actionValueEnum[record.action as keyof typeof actionValueEnum];
+        return (
+          <Tag color={colorMap[record.action] ?? 'default'}>
+            {config?.text ?? record.action}
+          </Tag>
+        );
+      },
     },
     {
       dataIndex: 'ipAddress',
@@ -92,7 +107,6 @@ const LoginLogPage: React.FC = () => {
       title: intl.formatMessage({ id: 'pages.common.fields.createTime' }),
       valueType: 'dateTime',
       search: false,
-      width: 180,
     },
     {
       dataIndex: 'createTime',

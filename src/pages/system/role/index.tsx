@@ -79,7 +79,6 @@ const RoleList: React.FC = () => {
       title: intl.formatMessage({ id: 'pages.system.role.fields.roleCode' }),
       dataIndex: 'roleCode',
       key: 'roleCode',
-      copyable: true,
       formItemProps: {
         rules: [
           {

@@ -15,12 +15,10 @@ const IdRuleList: React.FC = () => {
     {
       title: intl.formatMessage({ id: 'pages.system.idRule.fields.ruleCode' }),
       dataIndex: 'ruleCode',
-      width: 160,
     },
     {
       title: intl.formatMessage({ id: 'pages.system.idRule.fields.ruleName' }),
       dataIndex: 'ruleName',
-      width: 200,
     },
     {
       title: intl.formatMessage({
@@ -28,7 +26,6 @@ const IdRuleList: React.FC = () => {
       }),
       dataIndex: 'resetCycleLabel',
       search: false,
-      width: 120,
     },
     {
       title: intl.formatMessage({
@@ -43,7 +40,6 @@ const IdRuleList: React.FC = () => {
       dataIndex: 'createTime',
       valueType: 'dateTime',
       search: false,
-      width: 180,
     },
   ];
 

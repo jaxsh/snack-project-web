@@ -24,6 +24,7 @@ export default {
   'pages.common.action.bind': '登録',
   'pages.common.action.unbind': '解除',
   'pages.common.action.changeAvatar': 'アバターを変更',
+  'pages.common.action.add': '追加',
   'pages.common.action.preview': 'プレビュー',
   'pages.common.action.detail': '詳細',
 
@@ -258,14 +259,14 @@ export default {
   'pages.system.idRule.fields.ruleName': 'ルール名',
   'pages.system.idRule.fields.description': '説明',
   'pages.system.idRule.fields.resetCycle': 'リセット周期',
-  'pages.system.idRule.fields.segmentType': 'セグメントタイプ',
+  'pages.system.idRule.fields.segmentType': 'フォーマット種別',
   'pages.system.idRule.fields.config.value': '固定値',
   'pages.system.idRule.fields.config.pattern': '日付フォーマット',
   'pages.system.idRule.fields.config.length': '桁数',
   'pages.system.idRule.fields.config.key': '引数キー',
   'pages.system.idRule.steps.basicInfo': '基本情報',
-  'pages.system.idRule.steps.segments': 'セグメント設定',
-  'pages.system.idRule.action.addSegment': 'セグメント追加',
+  'pages.system.idRule.steps.segments': 'ID書式',
+
   'pages.system.idRule.dict.resetCycle.NEVER': 'リセットなし',
   'pages.system.idRule.dict.resetCycle.DAILY': '毎日リセット',
   'pages.system.idRule.dict.resetCycle.MONTHLY': '毎月リセット',
@@ -276,6 +277,8 @@ export default {
   'pages.system.idRule.dict.segmentType.RANDOM': 'ランダム数字',
   'pages.system.idRule.dict.segmentType.ARG': '動的パラメータ',
   'pages.system.idRule.preview.label': '生成プレビュー',
+  'pages.system.idRule.validation.segmentsRequired':
+    '少なくとも1つのフォーマット項目を追加してください',
 
   // ==========================================
   // ログイン履歴
@@ -287,4 +290,19 @@ export default {
   'pages.system.loginLog.dict.action.LOGIN_SUCCESS': 'ログイン成功',
   'pages.system.loginLog.dict.action.LOGIN_FAILURE': 'ログイン失敗',
   'pages.system.loginLog.dict.action.LOGOUT': 'ログアウト',
+
+  // ==========================================
+  // 辞書管理
+  // ==========================================
+  'pages.system.dict.fields.dictName': '辞書名称',
+  'pages.system.dict.fields.dictType': '辞書タイプ',
+  'pages.system.dict.fields.sortOrder': '並び順',
+  'pages.system.dict.fields.remark': '備考',
+  'pages.system.dict.fields.dictLabel': 'データラベル',
+  'pages.system.dict.fields.dictValue': 'データ値',
+  'pages.system.dict.fields.cssClass': 'CSSクラス',
+  'pages.system.dict.fields.listClass': 'リストクラス',
+  'pages.system.dict.fields.isDefault': 'デフォルト',
+  'pages.system.dict.action.manageData': 'データ項目',
+  'pages.system.dict.data.drawerTitle': '辞書データ - {dictName}',
 };

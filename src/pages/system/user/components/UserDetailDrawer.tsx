@@ -6,9 +6,10 @@ import {
 import { DrawerForm, ProDescriptions } from '@ant-design/pro-components';
 import { useIntl } from '@umijs/max';
 import type { TabsProps } from 'antd';
-import { Avatar, Flex, Result, Space, Spin, Tabs, Tag, Typography } from 'antd';
+import { Avatar, Flex, Space, Spin, Tabs, Tag, Typography } from 'antd';
 import dayjs from 'dayjs';
 import React, { useRef, useState } from 'react';
+import { PermissionDenied } from '@/components';
 import { getOrgTree } from '@/services/system/org';
 import { getAllRoles } from '@/services/system/role';
 import { getUser } from '@/services/system/user';
@@ -379,11 +380,7 @@ const UserDetailDrawer: React.FC<Props> = ({ record, trigger }) => {
     >
       <Spin spinning={loading}>
         {fetchFailed ? (
-          <Result
-            status="403"
-            title="403"
-            subTitle={fmt('pages.403.text.subTitle')}
-          />
+          <PermissionDenied />
         ) : (
           <Flex vertical gap="middle">
             <Flex align="center" gap="middle">

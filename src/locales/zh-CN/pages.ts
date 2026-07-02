@@ -24,6 +24,7 @@ export default {
   'pages.common.action.bind': '绑定',
   'pages.common.action.unbind': '解绑',
   'pages.common.action.changeAvatar': '更换头像',
+  'pages.common.action.add': '添加',
   'pages.common.action.preview': '预览',
   'pages.common.action.detail': '详情',
 
@@ -267,14 +268,14 @@ export default {
   'pages.system.idRule.fields.ruleName': '规则名称',
   'pages.system.idRule.fields.description': '描述',
   'pages.system.idRule.fields.resetCycle': '重置周期',
-  'pages.system.idRule.fields.segmentType': '片段类型',
+  'pages.system.idRule.fields.segmentType': '格式项类型',
   'pages.system.idRule.fields.config.value': '固定值',
   'pages.system.idRule.fields.config.pattern': '日期格式',
   'pages.system.idRule.fields.config.length': '长度',
   'pages.system.idRule.fields.config.key': '参数键名',
   'pages.system.idRule.steps.basicInfo': '基本信息',
-  'pages.system.idRule.steps.segments': '片段配置',
-  'pages.system.idRule.action.addSegment': '添加片段',
+  'pages.system.idRule.steps.segments': 'ID格式',
+
   'pages.system.idRule.dict.resetCycle.NEVER': '永不重置',
   'pages.system.idRule.dict.resetCycle.DAILY': '每天重置',
   'pages.system.idRule.dict.resetCycle.MONTHLY': '每月重置',
@@ -285,6 +286,7 @@ export default {
   'pages.system.idRule.dict.segmentType.RANDOM': '随机数字',
   'pages.system.idRule.dict.segmentType.ARG': '动态参数',
   'pages.system.idRule.preview.label': '生成示例',
+  'pages.system.idRule.validation.segmentsRequired': '请至少添加一个格式项',
 
   // ==========================================
   // 登录日志
@@ -296,4 +298,19 @@ export default {
   'pages.system.loginLog.dict.action.LOGIN_SUCCESS': '登录成功',
   'pages.system.loginLog.dict.action.LOGIN_FAILURE': '登录失败',
   'pages.system.loginLog.dict.action.LOGOUT': '注销',
+
+  // ==========================================
+  // 字典管理
+  // ==========================================
+  'pages.system.dict.fields.dictName': '字典名称',
+  'pages.system.dict.fields.dictType': '字典类型',
+  'pages.system.dict.fields.sortOrder': '排序',
+  'pages.system.dict.fields.remark': '备注',
+  'pages.system.dict.fields.dictLabel': '数据标签',
+  'pages.system.dict.fields.dictValue': '数据键值',
+  'pages.system.dict.fields.cssClass': 'CSS样式',
+  'pages.system.dict.fields.listClass': '列表样式',
+  'pages.system.dict.fields.isDefault': '是否默认',
+  'pages.system.dict.action.manageData': '数据项',
+  'pages.system.dict.data.drawerTitle': '字典数据 - {dictName}',
 };

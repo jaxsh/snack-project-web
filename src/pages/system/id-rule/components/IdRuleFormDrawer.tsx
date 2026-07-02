@@ -32,6 +32,7 @@ import {
   Flex,
   Input,
   InputNumber,
+  Result,
   Select,
   Typography,
 } from 'antd';
@@ -189,6 +190,7 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
 
   const [open, setOpen] = useState(false);
   const [formKey, setFormKey] = useState(0);
+  const [fetchFailed, setFetchFailed] = useState(false);
   const [segmentRows, setSegmentRows] = useState<SegmentRow[]>([]);
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
 
@@ -278,15 +280,20 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
   useEffect(() => {
     if (!open) return;
     if (isEdit && record?.id) {
-      void getIdRuleById(record.id).then((res) => {
-        setSegmentRows(
-          (res.data?.segments ?? []).map((seg) => ({
-            id: crypto.randomUUID(),
-            segmentType: seg.segmentType,
-            config: { ...seg.config },
-          })),
-        );
-      });
+      void getIdRuleById(record.id)
+        .then((res) => {
+          setFetchFailed(false);
+          setSegmentRows(
+            (res.data?.segments ?? []).map((seg) => ({
+              id: crypto.randomUUID(),
+              segmentType: seg.segmentType,
+              config: { ...seg.config },
+            })),
+          );
+        })
+        .catch(() => {
+          setFetchFailed(true);
+        });
     } else {
       setSegmentRows([]);
     }
@@ -295,10 +302,14 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
   const handleOpen = () => {
     setFormKey((k) => k + 1);
     setRowErrors({});
+    setFetchFailed(false);
     setOpen(true);
   };
 
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    setOpen(false);
+    setFetchFailed(false);
+  };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
@@ -349,6 +360,14 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
   };
 
   const validateSegments = (): boolean => {
+    if (segmentRows.length === 0) {
+      void message.error(
+        intl.formatMessage({
+          id: 'pages.system.idRule.validation.segmentsRequired',
+        }),
+      );
+      return false;
+    }
     const errors: Record<string, string> = {};
     const req = (fieldId: string) =>
       intl.formatMessage(
@@ -388,13 +407,21 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
     const yyyy = now.getFullYear().toString();
     const MM = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
+    const HH = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const ss = String(now.getSeconds()).padStart(2, '0');
     const formatDate = (pattern: string) =>
       pattern
+        .replace('yyyyMMddHHmmss', `${yyyy}${MM}${dd}${HH}${mm}${ss}`)
         .replace('yyyyMMdd', `${yyyy}${MM}${dd}`)
         .replace('yyyyMM', `${yyyy}${MM}`)
         .replace('yyyy', yyyy)
+        .replace('HHmmss', `${HH}${mm}${ss}`)
         .replace('MM', MM)
-        .replace('dd', dd);
+        .replace('dd', dd)
+        .replace('HH', HH)
+        .replace('mm', mm)
+        .replace('ss', ss);
     return segmentRows
       .map((r) => {
         switch (r.segmentType) {
@@ -482,6 +509,20 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
       </span>
       <StepsForm
         key={formKey}
+        submitter={{
+          render: (_props, dom) => {
+            if (dom.length <= 1) {
+              return <Flex justify="flex-end">{dom}</Flex>;
+            }
+            const [pre, ...rest] = dom;
+            return (
+              <Flex justify="space-between">
+                <div>{pre}</div>
+                <Flex gap={8}>{rest}</Flex>
+              </Flex>
+            );
+          },
+        }}
         onFinish={handleFinish}
         stepsFormRender={(dom, submitter) => (
           <Drawer
@@ -493,10 +534,18 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
                 : 'pages.common.action.create',
             })}
             size={520}
-            footer={<div style={{ textAlign: 'right' }}>{submitter}</div>}
+            footer={fetchFailed ? null : submitter}
             destroyOnHidden
           >
-            {dom}
+            {fetchFailed ? (
+              <Result
+                status="403"
+                title="403"
+                subTitle={intl.formatMessage({ id: 'pages.403.text.subTitle' })}
+              />
+            ) : (
+              dom
+            )}
           </Drawer>
         )}
       >
@@ -591,7 +640,7 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
               type="info"
               showIcon={false}
               style={{ marginBottom: 16 }}
-              message={idPreview}
+              title={idPreview}
             />
           )}
           <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
@@ -617,7 +666,7 @@ const IdRuleFormDrawer: FC<Props> = ({ trigger, record, onSuccess }) => {
           </DndContext>
           <Button type="dashed" icon={<PlusOutlined />} onClick={addRow} block>
             {intl.formatMessage({
-              id: 'pages.system.idRule.action.addSegment',
+              id: 'pages.common.action.add',
             })}
           </Button>
         </StepsForm.StepForm>
