@@ -29,7 +29,7 @@ const DictDataDrawer: React.FC<Props> = ({ record, trigger }) => {
       dataIndex: 'isDefault',
       search: false,
       render: (_, row) => {
-        const isYes = row.isDefault === 1 || row.isDefault === true;
+        const isYes = row.isDefault === 1;
         return (
           <Tag color={isYes ? 'blue' : 'default'}>
             {row.isDefaultLabel ||
