@@ -343,4 +343,32 @@ declare namespace API {
     sortOrder?: number;
     remark?: string;
   };
+
+  type SysMessageTemplateVO = {
+    id: number;
+    templateCode: string;
+    templateName: string;
+    templateType: string;
+    templateTypeLabel?: string;
+    title?: string;
+    content?: string;
+    templateConfig?: Record<string, any>;
+    status: number;
+    statusLabel?: string;
+    remark?: string;
+    createTime?: string;
+    updateTime?: string;
+  };
+
+  type SysMessageTemplateDTO = {
+    id?: number;
+    templateCode: string;
+    templateName: string;
+    templateType: string;
+    title?: string;
+    content?: string;
+    templateConfig?: Record<string, any>;
+    status?: number;
+    remark?: string;
+  };
 }
