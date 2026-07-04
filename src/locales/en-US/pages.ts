@@ -282,6 +282,9 @@ export default {
   'pages.system.loginLog.fields.username': 'Username',
   'pages.system.loginLog.fields.action': 'Action',
   'pages.system.loginLog.fields.ipAddress': 'IP Address',
+  'pages.system.loginLog.fields.userAgent': 'Browser',
+  'pages.system.loginLog.fields.sessionId': 'Session ID',
+
   'pages.system.loginLog.fields.failureReason': 'Failure Reason',
   'pages.system.loginLog.dict.action.LOGIN_SUCCESS': 'Login Success',
   'pages.system.loginLog.dict.action.LOGIN_FAILURE': 'Login Failed',

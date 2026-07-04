@@ -3,6 +3,7 @@ import { PageContainer } from '@ant-design/pro-components';
 import { useAccess, useIntl } from '@umijs/max';
 import { Tag } from 'antd';
 import React, { useCallback, useMemo } from 'react';
+import { UAParser } from 'ua-parser-js';
 import CrudTable from '@/components/CrudTable';
 import UserDetailDrawer from '@/pages/system/user/components/UserDetailDrawer';
 import { queryLoginLogs } from '@/services/system/loginLog';
@@ -88,6 +89,14 @@ const LoginLogPage: React.FC = () => {
       },
     },
     {
+      dataIndex: 'failureReason',
+      title: intl.formatMessage({
+        id: 'pages.system.loginLog.fields.failureReason',
+      }),
+      search: false,
+      ellipsis: true,
+    },
+    {
       dataIndex: 'ipAddress',
       title: intl.formatMessage({
         id: 'pages.system.loginLog.fields.ipAddress',
@@ -95,12 +104,32 @@ const LoginLogPage: React.FC = () => {
       search: false,
     },
     {
-      dataIndex: 'failureReason',
+      dataIndex: 'userAgent',
       title: intl.formatMessage({
-        id: 'pages.system.loginLog.fields.failureReason',
+        id: 'pages.system.loginLog.fields.userAgent',
       }),
       search: false,
       ellipsis: true,
+      render: (_, record) => {
+        if (!record.userAgent) return '-';
+        const { browser, os } = new UAParser(record.userAgent).getResult();
+        const browserStr = [browser.name, browser.version]
+          .filter(Boolean)
+          .join(' ');
+        const osStr = [os.name, os.version].filter(Boolean).join(' ');
+        return (
+          [browserStr, osStr].filter(Boolean).join(' / ') || record.userAgent
+        );
+      },
+    },
+    {
+      dataIndex: 'sessionId',
+      title: intl.formatMessage({
+        id: 'pages.system.loginLog.fields.sessionId',
+      }),
+      search: false,
+      render: (_, record) =>
+        record.sessionId ? `${record.sessionId.slice(0, 8)}...` : '-',
     },
     {
       dataIndex: 'createTime',

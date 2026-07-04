@@ -294,6 +294,9 @@ export default {
   'pages.system.loginLog.fields.username': '用户名',
   'pages.system.loginLog.fields.action': '操作类型',
   'pages.system.loginLog.fields.ipAddress': 'IP 地址',
+  'pages.system.loginLog.fields.userAgent': '浏览器',
+  'pages.system.loginLog.fields.sessionId': 'Session ID',
+
   'pages.system.loginLog.fields.failureReason': '失败原因',
   'pages.system.loginLog.dict.action.LOGIN_SUCCESS': '登录成功',
   'pages.system.loginLog.dict.action.LOGIN_FAILURE': '登录失败',
