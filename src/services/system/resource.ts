@@ -2,10 +2,13 @@ import { request } from '@umijs/max';
 
 /** 获取当前用户资源列表 GET /api/upms/user/resources */
 export async function getMyResources(options?: Record<string, any>) {
-  return request<API.ApiResponse<API.SysResourceVO[]>>('/api/upms/user/resources', {
-    method: 'GET',
-    ...(options || {}),
-  });
+  return request<API.ApiResponse<API.SysResourceVO[]>>(
+    '/api/upms/user/resources',
+    {
+      method: 'GET',
+      ...(options || {}),
+    },
+  );
 }
 
 /** 获取资源树 GET /api/upms/resources/tree */

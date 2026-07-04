@@ -1,7 +1,10 @@
 import { request } from '@umijs/max';
 
 /** 登录接口 POST /auth-api/login */
-export async function login(body: API.LoginParams, options?: Record<string, any>) {
+export async function login(
+  body: API.LoginParams,
+  options?: Record<string, any>,
+) {
   return request<API.ApiResponse<API.LoginResult>>('/auth-api/login', {
     method: 'POST',
     headers: {
@@ -102,13 +105,12 @@ export async function verifyMfa(
   body: { code: string },
   options?: Record<string, any>,
 ) {
-  return request<API.ApiResponse<{ redirectUrl?: string }>>('/oauth2/account/verify-mfa', {
-    method: 'POST',
-    data: body,
-    ...(options || {}),
-  });
+  return request<API.ApiResponse<{ redirectUrl?: string }>>(
+    '/oauth2/account/verify-mfa',
+    {
+      method: 'POST',
+      data: body,
+      ...(options || {}),
+    },
+  );
 }
-
-
-
-
