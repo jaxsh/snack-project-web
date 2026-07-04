@@ -40,9 +40,6 @@ const SchedulerJobFormDrawer: FC<Props> = ({ columns, onSuccess, record }) => {
         },
       };
     }
-    if (col.dataIndex === 'jobData') {
-      return { ...col, valueType: 'code' as const };
-    }
     if (
       record &&
       (col.dataIndex === 'jobName' || col.dataIndex === 'jobClassName')

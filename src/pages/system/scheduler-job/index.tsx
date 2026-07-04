@@ -135,6 +135,7 @@ const SchedulerJobList: React.FC = () => {
       dataIndex: 'jobData',
       key: 'jobData',
       search: false,
+      hideInTable: true,
       valueType: 'jsonCode',
       formItemProps: {
         rules: [
