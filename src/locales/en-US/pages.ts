@@ -301,4 +301,15 @@ export default {
   'pages.system.dict.fields.isDefault': 'Is Default',
   'pages.system.dict.action.manageData': 'Data',
   'pages.system.dict.data.drawerTitle': 'Dict Data - {dictName}',
+
+  // Message Template
+  'pages.system.messageTemplate.fields.templateCode': 'Template Code',
+  'pages.system.messageTemplate.fields.templateName': 'Template Name',
+  'pages.system.messageTemplate.fields.templateType': 'Template Type',
+  'pages.system.messageTemplate.fields.templateType.mail': 'Email',
+  'pages.system.messageTemplate.fields.templateType.sms': 'SMS',
+  'pages.system.messageTemplate.fields.templateType.site': 'In-site Message',
+  'pages.system.messageTemplate.fields.title': 'Title',
+  'pages.system.messageTemplate.fields.content': 'Content',
+  'pages.system.messageTemplate.fields.templateConfig': 'Template Config',
 };

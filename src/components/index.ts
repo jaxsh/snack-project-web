@@ -19,6 +19,7 @@ export { default as CrudTable } from './CrudTable';
 export { default as ErrorBoundary } from './ErrorBoundary';
 export { default as OfflineBanner } from './OfflineBanner';
 export { default as PermissionDenied } from './PermissionDenied';
+export { default as RichTextEditor } from './RichTextEditor';
 export { default as StandardFormRow } from './StandardFormRow';
 export { default as TagSelect } from './TagSelect';
 

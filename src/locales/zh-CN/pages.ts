@@ -313,4 +313,15 @@ export default {
   'pages.system.dict.fields.isDefault': '是否默认',
   'pages.system.dict.action.manageData': '数据项',
   'pages.system.dict.data.drawerTitle': '字典数据 - {dictName}',
+
+  // 消息模板
+  'pages.system.messageTemplate.fields.templateCode': '模板编码',
+  'pages.system.messageTemplate.fields.templateName': '模板名称',
+  'pages.system.messageTemplate.fields.templateType': '模板类型',
+  'pages.system.messageTemplate.fields.templateType.mail': '邮件',
+  'pages.system.messageTemplate.fields.templateType.sms': '短信',
+  'pages.system.messageTemplate.fields.templateType.site': '站内信',
+  'pages.system.messageTemplate.fields.title': '标题',
+  'pages.system.messageTemplate.fields.content': '内容',
+  'pages.system.messageTemplate.fields.templateConfig': '模板配置',
 };

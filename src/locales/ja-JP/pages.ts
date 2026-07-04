@@ -305,4 +305,15 @@ export default {
   'pages.system.dict.fields.isDefault': 'デフォルト',
   'pages.system.dict.action.manageData': 'データ項目',
   'pages.system.dict.data.drawerTitle': '辞書データ - {dictName}',
+
+  // メッセージテンプレート
+  'pages.system.messageTemplate.fields.templateCode': 'テンプレートコード',
+  'pages.system.messageTemplate.fields.templateName': 'テンプレート名',
+  'pages.system.messageTemplate.fields.templateType': 'テンプレートタイプ',
+  'pages.system.messageTemplate.fields.templateType.mail': 'メール',
+  'pages.system.messageTemplate.fields.templateType.sms': 'SMS',
+  'pages.system.messageTemplate.fields.templateType.site': 'サイト内メッセージ',
+  'pages.system.messageTemplate.fields.title': 'タイトル',
+  'pages.system.messageTemplate.fields.content': '内容',
+  'pages.system.messageTemplate.fields.templateConfig': 'テンプレート設定',
 };
